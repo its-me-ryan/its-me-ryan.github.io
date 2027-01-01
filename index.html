@@ -108,6 +108,25 @@ body.gpu header b{font-weight:800}
 body.gpu #tag{max-width:calc(100% - 20px)}
 body.gpu.detail #deck div{left:calc(50% + 30.5vh)}
 @media(max-aspect-ratio:6/5),(max-width:760px){body.gpu.detail #deck div{left:auto;right:6%}body.gpu #tag,body.gpu.detail #deck div{font-size:13px}}
+body.gpu.detail #story,body.detail #story{width:100%;padding:0 1.5vw 18vh;background:var(--bg);margin-top:0;transform:translateY(var(--drift));position:relative}
+body.gpu.detail #deck{height:100dvh}body.gpu.detail #deck div{animation-delay:1.34s}
+#story .record{text-align:center;position:absolute;bottom:100%;width:97%;padding-bottom:6.6vh;letter-spacing:-.05em;font-size:clamp(23px,3.6vw,66px);pointer-events:none}
+#story small{display:block;font:13px/2 monospace;letter-spacing:0;color:#929292}
+.spec{border-top:1px solid #8885;display:grid;grid-template-columns:1fr 24% 17%;gap:2vw;padding:2vw 0 14vh;align-items:start}
+.spec strong{max-width:25em;font-size:clamp(17px,2.4vw,50px);letter-spacing:-.045em;line-height:1.08}
+#story .spec a{font-size:14px}
+#story canvas{position:static;min-width:0;height:auto;transition:none;width:100%;aspect-ratio:1;border-radius:100%;mask:radial-gradient(circle,transparent 8%,black 9%);box-shadow:none}
+.tracks{display:grid;grid-template-columns:33% 1fr}
+.tracks aside{position:sticky;top:22vh;height:fit-content;font:14px monospace}
+.tracks span{display:block;font:500 4vw Arial;letter-spacing:-.07em;margin-top:10px}
+#story .tracks section{display:grid;grid-template-columns:10% 1fr;min-height:54vh;opacity:var(--fade);transform:translateY(calc(45px * (1 - var(--fade))));gap:1vw}
+.tracks p{font-size:clamp(18px,2.1vw,36px);line-height:1.18;letter-spacing:-.03em;max-width:34em;margin:18px 0;color:var(--fg)}
+#another{font-size:clamp(20px,3vw,55px);letter-spacing:-.05em;border-top:1px solid #8885;width:100%;padding:6vh 0}
+@media(max-width:700px){body.detail #viewer #story{padding-inline:5vw}.spec{grid-template-columns:1fr 28%;gap:20px;padding-top:18px}.spec strong{grid-column:1/-1}.tracks{display:block}.tracks aside{top:58px;background:var(--bg);z-index:2;padding:12px 0}.tracks span{display:inline;float:right;font:14px monospace;letter-spacing:0}#story .tracks section{font-size:26px;min-height:47vh}.record{max-width:90%}}
+@media(prefers-reduced-motion:reduce){#story section,#story canvas{transform:none!important;opacity:1!important}}
+body.gpu.returning footer div{animation:ink .56s .25s backwards}
+body.gpu.detail #deck{position:relative}
+body.gpu.detail #deck:after{content:"";position:absolute;bottom:0;width:67%;height:26px;background:radial-gradient(circle,#8889 .7px,transparent 1px) 0 0/4px 4px;mask:linear-gradient(90deg,black 43%,transparent 50%,black 57%);opacity:.65}
 
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:absolute;inset:0;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;touch-action:none}
 .gpu .case{display:none}
@@ -170,6 +189,45 @@ art(el.querySelector('canvas'),p,i);q('main').append(el);el.setAttribute('aria-l
 let tick=document.createElement('button');tick.textContent=num(i);tick.onclick=()=>show(i);rail.append(tick);return el})
 for(let n=-18;n<=25;n++)if(n<0||n>=8){
 let extra=document.createElement('button');extra.disabled=true;extra.setAttribute('aria-hidden','true');extra.dataset.n=n;rail.append(extra)}
+let glide=0,destination=0
+function stopGlide(){cancelAnimationFrame(glide);glide=0}
+addEventListener('touchstart',stopGlide,{passive:true})
+addEventListener('keydown',stopGlide)
+addEventListener('wheel',e=>{
+if(!detail||e.ctrlKey||!e.cancelable||modal.open||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+e.preventDefault()
+if(!glide)destination=scrollY
+let delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,destination+Math.sign(delta)*Math.min(Math.abs(delta),innerHeight*.57)))
+let last=performance.now()
+function animate(t){
+if(!detail){stopGlide();return}
+let diff=destination-scrollY
+let rate=1-Math.exp(-Math.max(1,t-last)/92);last=t
+if(Math.abs(diff)<6){scrollTo(0,destination);stopGlide();return}
+scrollTo(0,scrollY+Math.sign(diff)*Math.max(1,Math.abs(diff)*rate))
+glide=requestAnimationFrame(animate)
+}
+if(!glide)glide=requestAnimationFrame(animate)
+},{passive:false})
+function scrub(){
+if(!detail)return
+let h=innerHeight,u=Math.min(1,scrollY/(h*.57))
+story.style.setProperty('--drift',(.32-.1*u)*h+'px')
+q('#deck').style.opacity=1-u
+let disc=story.querySelector('canvas')
+if(!disc)return
+disc.style.transform='rotate('+scrollY*.09+'deg)'
+let current=1
+story.querySelectorAll('section').forEach((el,j)=>{
+let y=el.getBoundingClientRect().top/h
+if(y<.58)current=j+1
+el.style.setProperty('--fade',Math.min(1,Math.max(.2,(.98-y)*3,(y<0?1:0))))
+})
+story.querySelector('aside span').textContent='0'+current+' / 04'
+}
+addEventListener('scroll',scrub,{passive:true})
+addEventListener('resize',scrub)
 function show(n){
 if(!detail&&n!==index){document.body.classList.remove('moving');void project.offsetWidth;document.body.classList.add('moving')}
 rail.querySelectorAll(':disabled').forEach(el=>{let k=+el.dataset.n-Math.min(7,Math.max(0,n));el.style.transform=flat&&innerWidth>760?'translate(-50%,'+(k*46)+'px)':'translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'})
@@ -189,12 +247,28 @@ project.textContent=name;project.href='#viewer';tag.textContent=label;tag.datase
 q('small').textContent=num(index)+' / 08　 Ryan Bhathija　 RB–0'+num(index)+'　 '+tools
 q('p').textContent=desc;prev.disabled=index===0;next.disabled=index===7
 q('#deck strong').textContent=name
-story.innerHTML=[['Project',desc],['Design brief',problem],['Build',build],['Tools',tech+'<br>'+(path?'<a href="'+base+path+'">View repository ↗</a>':'')+(index===0?'<a href="https://semstr.vercel.app/">Launch Semstr ↗</a>':'')]].map(([a,b])=>'<section><h2>('+a+')</h2><div>'+b+'</div></section>').join('')+'<button id=another>Next project → '+data[(index+1)%8][0]+'</button>'
-q('#another').onclick=()=>enter((index+1)%8)
+if(detail && story.dataset.id!==String(index)){
+story.dataset.id=index
+const [state,phase,detailText,end,result]=[
+['Live','Course components','A lab can meet once a week while lectures meet several times. I keep their attendance counts separate so a missed practical affects the right total.','Planning ahead','Students can check what a missed class would do to attendance before deciding. The planner also works without an account.'],
+['Prototype','Frame selection','Each second of video gives me several candidates for the same print. A hand leaving the page can make the very next frame a better choice.','Final cut','I keep the review step manual. A sharp image can still have glare across a face, and the person who knows the album can spot that.'],
+['Built','Ten inputs','Eight keys and the two encoder buttons fill the ten positions in a 2 × 5 matrix. QMK can identify each press from its row and column.','Enclosure','A printed shell holds the board and switches together. The two knobs need room to turn without brushing the adjacent keycaps.'],
+['Concept','Layout study','The layout falls between a 65% and a 75% keyboard. Separating the trackpad lets it sit beside either hand while the halves stay angled.','Power and docking','The plan gives each half independent charging and a wireless link. The trackpad keeps its USB connection when the modules come apart.'],
+['Competition build','Reading a scan','One measurement gives the distance along a beam. Pairing each return with its bearing places obstacles to the left or right of the car.','Competition','The car placed first in competition. The Raspberry Pi 4 rides on the chassis so the computer and sensor move together.'],
+['Pre-build','Belt motion','With one belt orientation, the two motor commands follow X + Y and X − Y. On a diagonal where X equals Y, one motor stays still.','Before fabrication','The next checks are pen travel at the corners of the sheet and whether the complete parts list fits the ₹3,000 budget.'],
+['In use','Recovery','I first restored normal Android startup on the X304L. Once it booted reliably, I stripped the home screen down to the reading essentials.','Offline library','I rebuilt the library and converted comic archives for KOReader. With the books on the tablet, Wi-Fi can stay off while I read.'],
+['In use','Remote control','I arranged the apps in FLauncher around directional input. Every shortcut needs to be reachable with the arrow keys and the select button.','Restart check','After restarting the box I checked both keyboard and remote navigation, then verified that I could still cast to the TV.']
+][index]
+story.innerHTML=`<div class="record"><b>${name}</b><small>RB–0${num(index)} · ${tools} · ${state}</small></div>
+<div class="spec"><strong>${desc}</strong><div><small>Tools</small>${tech}<br>${path?'<a href="'+base+path+'">Repository ↗</a>':''}${index===0?'<a href="https://semstr.vercel.app/">Open Semstr ↗</a>':''}</div><canvas width="600" height="600"></canvas></div>
+<div class="tracks"><aside>Build timeline <span></span></aside><div>${[['Brief',problem],['Design',build],[phase,detailText],[end,result]].map(([h,t],j)=>`<section><h2>0${j+1}</h2><div><b>${h}</b><p>${t}</p></div></section>`).join('')}</div></div><button id=another>Next project → ${data[(index+1)%8][0]}</button>`
+story.querySelector('canvas').getContext('2d').drawImage(cases[index].querySelector('canvas'),0,0,600,600)
+}
+if(detail) q('#another').onclick=()=>enter((index+1)%8)
 wave.className=flat?'':'active';shelf.className=flat?'active':''}
-function enter(i){scrollTo(0,0);detail=true;yaw=0;document.body.classList.add('detail');cases.forEach(e=>e.classList.remove('open'));lid.textContent='Open the lid';show(i);back.focus({preventScroll:true});scrollTo(0,0)}
-function leave(){scrollTo(0,0);detail=false;document.body.classList.remove('detail');cases[index].classList.remove('open');show(index);cases[index].focus({preventScroll:true})}
-back.onclick=leave;more.onclick=()=>story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+function enter(i){stopGlide();scrollTo(0,0);detail=true;yaw=0;document.body.classList.add('detail');cases.forEach(e=>e.classList.remove('open'));lid.textContent='Open the lid';show(i);scrub();back.focus({preventScroll:true});scrollTo(0,0)}
+function leave(){stopGlide();scrollTo(0,0);detail=false;document.body.classList.remove('detail');cases[index].classList.remove('open');show(index);cases[index].focus({preventScroll:true})}
+back.onclick=leave;more.onclick=()=>scrollTo({top:innerHeight*.57,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
 project.onclick=tag.onclick=e=>{e.preventDefault();enter(index)}
 lid.onclick=()=>{lid.textContent=cases[index].classList.toggle('open')?'Close the lid':'Open the lid'}
 wave.onclick=()=>{flat=false;show(index)};shelf.onclick=()=>{flat=true;show(index)}
@@ -237,15 +311,38 @@ studio.mapping=T.EquirectangularReflectionMapping
 let pm=new T.PMREMGenerator(renderer),env=pm.fromEquirectangular(studio)
 scene.environment=env.texture;pm.dispose();studio.dispose()
 const mat=(color,roughness,metalness,opt={})=>new T.MeshStandardMaterial({color,roughness,metalness,...opt})
-const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x151515,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.19,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0x676970,.055,.88,{envMapIntensity:1.32})
+const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x151515,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.14,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0x7c7e81,.055,.88,{envMapIntensity:1.32})
 const scuffs=texture(768,768,(a,w,h)=>{a.fillStyle='#eee';a.fillRect(0,0,w,h);for(let j=0;j<680;j++){a.strokeStyle='rgba(30,33,37,'+Math.random()*.56+')';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*36-18,y+Math.random()*30-15);a.stroke()}})
 const glass=new T.MeshPhysicalMaterial({color:0x65666c,transparent:true,opacity:.085,roughness:.16,roughnessMap:scuffs,metalness:.13,clearcoat:1,clearcoatRoughness:.13,side:T.DoubleSide,depthWrite:false})
+const reflection=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`
+varying vec3 ray,N; varying vec2 st;
+void main(){vec4 v=modelViewMatrix*vec4(position,1.);ray=v.xyz;N=normalMatrix*normal;st=uv;gl_Position=projectionMatrix*v;}`,
+fragmentShader:`varying vec3 ray,N;varying vec2 st;
+void main(){
+vec3 n=normalize(N),v=normalize(ray),r=reflect(v,n);
+float grazing=pow(1.-abs(dot(n,v)),3.);
+float u=r.x+.36*r.y;
+float strip=1.-smoothstep(.012,.022,abs(u-.47));
+float soft=1.-smoothstep(.01,.29,abs(u+.59));
+float top=1.-smoothstep(.025,.052,abs(r.y-.68));
+vec2 d=min(st,1.-st);
+float ridge=1.-smoothstep(.001,.003,abs(min(d.x,d.y)-.007));
+gl_FragColor=vec4(.97,.975,1.,.012+.32*grazing+.29*strip+.16*soft+.32*top+ridge*(.09+.32*soft));}`})
 const unit=new T.BoxGeometry(),circle=new T.CircleGeometry(1,128)
 function mesh(root,geo,m,x=0,y=0,z=0){let el=new T.Mesh(geo,m);el.position.set(x,y,z);root.add(el);return el}
 function box(root,m,x,y,z,w,h,d){let el=mesh(root,unit,m,x,y,z);el.scale.set(w,h,d);return el}
-const crystal=new T.MeshPhysicalMaterial({color:0x484850,metalness:.24,roughness:.085,clearcoat:1,clearcoatRoughness:.06,transparent:true,opacity:.31,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.42})
+const crystal=new T.MeshPhysicalMaterial({color:0x808186,metalness:.24,roughness:.085,clearcoat:1,clearcoatRoughness:.06,transparent:true,opacity:.31,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.42})
 const shadow=mat(0x101015,.23,.28)
 let glint=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.76,depthWrite:false})
+glint.onBeforeCompile=shader=>{
+shader.vertexShader='varying vec3 localPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPoint=position;')
+shader.fragmentShader='varying vec3 localPoint;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+#include <color_fragment>
+float d=dot(localPoint,vec3(1.,.83,.62));
+float band=.5+.5*sin(d*14.+sin(d*19.)+vViewShift);
+float facets=fract(sin(dot(floor(localPoint*123.),vec3(71.,31.,51.)))*413.21);
+diffuseColor.a*=.12+.51*band+.57*facets;`.replace('vViewShift','viewMatrix[0][0]'))
+}
 let rings=new Map()
 function ring(root,m,x,y,z,r,t){
 let k=r+':'+t;if(!rings.has(k))rings.set(k,new T.TorusGeometry(r,t,6,r>.8?128:48))
@@ -273,9 +370,10 @@ for(let [k,arr] of Object.entries({position:positions,normal:normals,uv}))tube.s
 tube.setIndex(indices);return tube}
 const rimBack=lip(2.268,1.984,.061,.012),rimLid=lip(2.075,1.963,.059,.011),rimFine=lip(2.049,1.936,.056,.0035)
 const baseGeo=rounded(2.236,1.943,.063,.063),coverGeo=rounded(2.064,1.955,.009,.058)
+const smoke=mat(0x242323,.19,.28,{transparent:true,opacity:.7,depthWrite:false,side:T.FrontSide})
 const groups=cases.map((el,i)=>{
 let root=new T.Group(),hinge=new T.Group(),p=data[i];scene.add(root)
-let tray=mesh(root,baseGeo,charcoal,0,0,-.035)
+let tray=mesh(root,baseGeo,smoke,0,0,-.035)
 mesh(root,rimBack,crystal,0,0,-.07)
 mesh(root,rimBack,edge,0,0,-.049)
 mesh(root,rimBack,crystal,0,0,.028)
@@ -294,7 +392,7 @@ float sector=pow(abs(cos(a)),25.);
 vec3 prism=.5+.5*cos(vec3(0.,2.09,4.18)+a*7.+length(p)*2.7+2.95);
 float edge=pow(1.-abs(dot(v,normalize(n))),2.);
 float glint=pow(max(0.,dot(r,normalize(vec3(.95,.05,.28)))),58.);
-vec3 c=vec3(.133,.141,.158)+vec3(p.y*.064-p.x*.022)+edge*.74+mix(prism,vec3(.59),.36)*sector*.205+glint*.055;
+vec3 c=vec3(.155,.161,.175)+vec3(p.y*.064-p.x*.022)+edge*1.36+mix(prism,vec3(.59),.36)*sector*.205+glint*.055;
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`}),.087,0,-.095).scale.setScalar(.91)
@@ -344,6 +442,17 @@ box(root,edge,.087+.084*Math.cos(a),.084*Math.sin(a),.06,.069,.012,.021).rotatio
 box(root,silver,.087+.056*Math.cos(a),.056*Math.sin(a),.074,.021,.007,.01).rotation.z=a
 box(root,silver,.087+.069*Math.cos(a),.069*Math.sin(a),-.121,.021,.006,.01).rotation.z=a
 }
+ring(root,crystal,.087,0,.058,.276,.012)
+ring(root,silver,.087,0,.061,.268,.003)
+ring(root,clear,.087,0,.075,.108,.005)
+for(let s of [-1,1]){
+for(let j=0;j<9;j++)box(hinge,crystal,2.067,.59*s+j*.012*s,-.019,.016,.005,.052)
+for(let x of [.22,1.86]){
+box(hinge,clear,x,s*.95,-.029,.161,.044,.055)
+box(hinge,silver,x,s*.928,-.049,.149,.005,.006)}
+ring(hinge,edge,-.041,s*.957,-.033,.031,.006).rotation.x=PI/2
+}
+mesh(hinge,new T.PlaneGeometry(2.04,1.93),reflection,1.041,0,.021)
 root.add(hinge);hinge.position.set(-.955,0,.099)
 mesh(hinge,coverGeo,glass,1.041,0,0)
 for(let j=0;j<15;j++)box(root,clear,-1.113+j*.0104,0,.063,.0023,1.897,.006)
@@ -353,7 +462,7 @@ let g=a.createRadialGradient(w*.05,h*.04,0,w*.05,h*.04,w*.61)
 g.addColorStop(0,'#ffffff55');g.addColorStop(1,'#ffffff00')
 a.fillStyle=g;a.fillRect(0,0,w,h)
 for(let j=0;j<170;j++){a.strokeStyle='rgba(255,255,255,.11)';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*11-5,y+Math.random()*11-5);a.stroke()}})
-mesh(hinge,new T.PlaneGeometry(2.04,1.934),new T.MeshBasicMaterial({map:sheen,transparent:true,opacity:.67,side:T.DoubleSide,depthWrite:false}),1.04,0,.019)
+mesh(hinge,new T.PlaneGeometry(2.04,1.934),new T.MeshBasicMaterial({map:sheen,transparent:true,opacity:.48,side:T.DoubleSide,depthWrite:false}),1.04,0,.019)
 
 for(let s of [-1,1]){
 box(root,glint,0,s*.986,-.087,2.2,.008,.005)
@@ -434,7 +543,7 @@ let pending=false
 function follow(a,b,s){if(reduce.matches||Math.abs(b-a)<.00045)return b;pending=true;return mix(a,b,1-Math.exp(-dt*s))}
 function progress(a,b,d){if(reduce.matches||a===b)return b;pending=true;return a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt/d)}
 if(previousDetail!==detail){
-if(!detail){reentry=1;focus=cover=spin=tilt=0}
+if(!detail){reentry=1;pitch=focus=cover=spin=tilt=0}
 else reentry=0
 previousDetail=detail
 }
@@ -452,21 +561,22 @@ document.body.classList.toggle("returning",reentry>.17)
 if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*6)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
 let energy=1-f
+smoke.opacity=.89-.25*energy;smoke.color.copy(charcoal.color)
 crystal.opacity=.19+energy*.19
 edge.envMapIntensity=.69+energy*.86
 silver.envMapIntensity=.67+energy*.96
-ambient.intensity=1.25+energy*.64
-key.intensity=1.18+energy*.85
-glass.opacity=.034+energy*.13
+ambient.intensity=1.44+energy*.94
+key.intensity=1.38+energy*1.1
+glass.opacity=.021+energy*.112
 glass.color.setRGB(.31,.302,.294)
-glint.opacity=.26+.54*energy
-charcoal.color.setRGB(.014+.033*energy,.013+.029*energy,.013+.025*energy)
+glint.opacity=.34+.55*energy
+charcoal.color.setRGB(.022+.046*energy,.021+.043*energy,.02+.04*energy)
 let size=Math.min(.491,ratio*.73),inspect=Math.min(.557,ratio*.83)
 let openSize=Math.min(.466,ratio*.456)
 camera.position.z=2.28/(size*2*Math.tan(13*rad))
 const full=2.28/size
 key.position.x=-4+shine*3
-let scroll=detail?clamp(scrollY/H):0
+let travel=detail?scrollY/H:0,scroll=ease(travel/.57)
 groups.forEach(({root,hinge,disc},i)=>{
 let k=i-position,t=Math.abs(k),chosen=i===index,go=chosen?f:0,ds=i<index?-1:1,split=chosen?0:ease((apart-.018*Math.min(t,3))/(ds<0?.51:.635))
 root.visible=split<.995&&t<7.9
@@ -487,9 +597,9 @@ let left=Math.max(0,-k)
 
 
 let bend=Math.sin(PI*gather)
-let groupX=ratio*.45+.016*k+Math.max(0,.37-elapsed)*ratio*1.24
-x=mix(x,groupX,gather)+.038*bend+bend*(.042*left-.097)
-y=mix(y,-.31+.007*k,entry)-bend*.024*left*left+.059*bend
+let groupX=ratio*.45+.016*k+Math.max(0,.428-elapsed)*ratio*1.24
+x=mix(x,groupX,gather)+.038*bend+bend*(.042*left-.121)
+y=mix(y,-.31+.007*k,entry)-bend*.031*left*left+.055*bend-.065*bend*(1-gather)*left
 }
 let ang=mix(pose[4],0,shelved),rx=mix(pose[2],0,shelved),ry=mix(pose[3],PI/2+Math.tanh(k)*.082,shelved)
 let s=mix(pose[5]/.491,1.18+.158*Math.max(0,1-t),shelved)
@@ -503,10 +613,21 @@ ang=mix(ang,1.91+.064*k,gather)+swing*.098*k-.27*swing
 rx=mix(rx,-.19,gather)
 ry=mix(ry,-.53,gather)-swing*Math.max(0,-k)*.093
 s*=1-.23*gather
+if(k<0&&!flat){
+const j=-k-1, mid=ease((elapsed-.441)/.232), blend=ease((elapsed-.648)/.377)
+const cx=mix(.428,.445-.129*(j+1),mid)+.048*j*(1-mid)
+const cy=mix(-.31,-.123+.031*j,mid)+Math.sin(mid*PI)*.04
+x=mix(ratio*cx+Math.max(0,.445-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
+y=mix(cy,pose[1],blend)
+ang=mix(mix(.38+.3*(3-j),-.34+.22*(3-j),mid),pose[4],blend)
+ry=mix(-.94-.055*j,pose[3],blend)
+rx=mix(-.41+.085*j,pose[2],blend)
+s=mix(.79+.075*mid,pose[5]/.491,blend)
+}
 }
 let turnY=ry
 if(chosen&&focus>0){
-let a=Math.min(1.27,focus*1.27+.026*Math.sin(PI*focus))
+let a=Math.min(1.27,focus*1.27+.049*Math.sin(PI*focus))
 const turns=[[0,ry],[.415,ry],[.56,-.918],[.626,-1.07],[.712,-1.571],[.796,-2.44],[.867,-3.21],[.955,-4.32],[1.069,-5.603],[1.162,-6.068],[1.27,-2*PI+.067]]
 for(let j=0;j<turns.length-1;j++){
 let [start,v]=turns[j],[end,w]=turns[j+1]
@@ -517,14 +638,14 @@ let m0=j<2?0:(w-pv)/(end-pt),m1=j===0||j===turns.length-2?0:(nv-v)/(nt-start)
 turnY=mix(v,w,u*u*(3-2*u))+(end-start)*u*(1-u)*(m0*(1-u)-m1*u)
 break
 }
-turnY+=go*(spin-.011*o+scroll*.72)
+turnY+=go*(spin-.011*o+Math.sin(scroll*PI)*.27)
 }
 
-root.position.set(mix(x*scale,o*width*.395-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*.14,settleY)*full,mix(z,0,go))
-root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.31),settleY))
-root.rotation.set(mix(rx,tilt+.018+scroll*.5,upright),turnY,mix(ang,0,upright),'ZXY')
+root.position.set(mix(x*scale,o*width*.395-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
+root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.46),settleY))
+root.rotation.set(mix(rx,tilt+.018+Math.sin(scroll*PI)*.19,upright),turnY,mix(ang,0,upright),'ZXY')
 hinge.rotation.y=chosen?-o*2.95:0
-hinge.scale.x=1+.136*(chosen?o:0)
+hinge.scale.x=1
 hinge.rotation.x=chosen?-.051*Math.sin(o*PI):0
 })
 if(!flat&&!detail){
@@ -566,5 +687,6 @@ if(window.THREE)try{buildScene(THREE)}catch(error){console.error(error)}
 
 
 </script></html>
+
 
 
