@@ -6,7 +6,7 @@
 a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;background:none;border:none;padding:0}button:hover,a:hover{opacity:.78}
 header,footer{position:fixed;left:1.2%;right:1.2%;display:flex;align-items:center;gap:18px;z-index:30}header{top:20px}header>b{letter-spacing:-1px;font-size:16px}header a{background:#ffca07;color:black;border-radius:24px;padding:7px 13px;font:bold 12px monospace}nav{margin-left:auto;background:#8882;border-radius:7px;padding:3px}nav button,#theme{padding:8px 13px;color:#888;border-radius:5px}.active{background:#8883;color:var(--fg)}#theme{font-size:20px;background:#8882;border-radius:50%;margin-left:-12px;padding:6px;width:36px}
 #logo{position:absolute;left:50%;transform:translateX(-50%);border:1px solid #888;font:24px/22px Arial;color:#aaa}
-main{position:fixed;inset:0;touch-action:none;--s:min(44vh,41vw);overflow:hidden}
+main{position:fixed;inset:0;touch-action:none;--s:min(46vh,41vw);overflow:hidden}
 .case{position:absolute;width:var(--s);aspect-ratio:1.12;left:50%;top:41%;transition:transform .82s cubic-bezier(.21,.76,.21,1),opacity .6s;transform-style:preserve-3d;border-radius:2%;background:linear-gradient(120deg,#ffffff60,#22232be8 42%,#62584fe6);border:3px double #eee;box-shadow:inset 0 0 0 5px #2229,inset 0 0 0 7px #fff8,3px 4px #888,6px 7px #222,10px 10px #bbb,19px 18px #34363e,20px 19px #aaa,25px 30px 35px #0007}
 .case:after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,#fff2,transparent 44%,#fff2 64%,transparent 65%),linear-gradient(90deg,transparent 95%,#fff5 95.5%,#0006 96%,transparent 97%);border:6px ridge #eee6;border-radius:2%}
 canvas{position:absolute;width:84%;left:11%;top:3%;border-radius:50%;border:5px double #ddd;box-shadow:0 0 0 3px #111,0 0 0 6px #fff6,0 0 0 8px #1119,0 8px 16px #0009}
@@ -20,28 +20,68 @@ footer{bottom:20px;align-items:end}small{font:12px monospace}h1{margin:8px 0 0;f
 dialog{background:var(--bg);color:inherit;border:1px solid #8887;border-radius:14px;padding:25px;width:min(90%,420px);font-size:17px;line-height:1.55}dialog::backdrop{background:#1119;backdrop-filter:blur(12px)}dialog button{display:block;padding:10px 0;text-align:left}#close{float:right}dialog a{text-decoration:underline}
 @media(max-width:760px){header,footer{left:4%;right:4%;gap:10px}header{font-size:12px}header a,#logo{display:none}nav button{padding:7px}#theme{margin-left:-5px}main{--s:min(72vw,39dvh)}#tag{left:auto;right:5%;top:14%;font-size:14px}footer{flex-wrap:wrap;align-items:center}footer div{margin-right:auto}h1{font-size:8vw}p{order:4;max-width:100%;width:100%;min-height:58px}small{font-size:10px}footer button{width:36px;height:36px}#next{margin-left:-6px}#rail{bottom:23%;background-color:var(--bg);height:44px}#rail button{font-size:10px}#rail .on{font-size:12px;border-width:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header button{color:#999}header b{font-size:15px}header a{padding:7px 18px}#logo{font-size:21px}
+.case{left:52%;top:40%;transition:transform 1s cubic-bezier(.18,.78,.18,1),opacity .6s,top 1s,left 1s;box-shadow:inset 0 0 0 4px #171821,inset 0 0 0 5px #eee9,2px 2px #bbb,4px 4px #222,6px 6px #888,8px 8px #25262a,14px 14px #292b31,15px 15px #aaa,19px 19px #22252b,22px 26px 20px #0007}
+.case:hover{opacity:1}.case:after{transform-origin:6% center;transform:translateZ(7px);transition:transform 1s cubic-bezier(.2,.7,.2,1);box-shadow:inset 0 0 10px #eee6;background:linear-gradient(120deg,#fff2,#fff1 40%,#fff3 65%,transparent 66%),linear-gradient(90deg,#fff4,transparent 5%,#fff6 7%,transparent 8%,transparent 98%,#fff6)}
+.case:before{content:"";position:absolute;inset:1%;background:repeating-linear-gradient(90deg,#222 0 2px,#aaa 3px 4px);transform:translateZ(-12px) rotateY(180deg);border:5px ridge silver}
+.case.open:after{transform:perspective(1800px) translateZ(7px) rotateY(-158deg)}
+.case.open canvas{transform:translateZ(32px) rotate(360deg)}canvas{transition:transform 1.3s}
+#tag{left:calc(52% + var(--s)*.46);font:italic bold 17px cursive;line-height:1.25}
+#tag:after{content:attr(data-type);position:absolute;top:115%;left:0;padding:3px 8px;border:1px solid;color:var(--fg);white-space:nowrap;font:bold 11px Arial}
+#rail{display:block;overflow:hidden;bottom:14%;height:10vh;border:0;clip-path:none;background:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);touch-action:none}
+#rail button{position:absolute;left:50%;bottom:0;width:clamp(50px,5vw,90px);height:46px;transition:transform .75s;transform-origin:center bottom;border:0;border-bottom:1px solid #8889;background:repeating-linear-gradient(90deg,#aaa8 0 1px,transparent 1px 20%) bottom/100% 8px no-repeat;padding-bottom:14px}
+#rail .on:before{content:'•';position:absolute;top:-8px;left:48%}
+#rail button:after{content:'';position:absolute;bottom:0;left:50%;height:14px;width:1px;background:currentColor}
+#rail,#tag,footer,nav{transition:opacity .35s}footer p{margin-right:10vw;max-width:24vw}h1{font-weight:500}
+.detail #rail,.detail #tag,.detail footer,.detail nav,.detail #logo{opacity:0;pointer-events:none;visibility:hidden}
+.detail main{position:absolute;height:100dvh;touch-action:pan-y}
+.detail .case{left:50%;top:45%;touch-action:pan-y}
+.detail{overflow-y:auto;overflow-x:hidden}
+#viewer{display:none}.detail #viewer{display:block}#back{position:fixed;bottom:22px;left:20px;z-index:33;background:var(--fg);color:var(--bg);padding:12px 19px;border-radius:30px}
+#deck{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4vh;gap:12px;pointer-events:none;position:relative;z-index:11}
+#deck button{pointer-events:auto}#deck strong{font-size:clamp(21px,2.3vw,42px);letter-spacing:-.05em}#deck div{display:flex;gap:20px;color:#999}
+#story{margin:auto;width:min(1150px,90vw);padding:12vh 0 18vh}#story section{display:grid;grid-template-columns:30% 1fr;gap:20px;border-top:1px solid #8887;padding:5vh 0 10vh;font-size:clamp(24px,3.2vw,56px);letter-spacing:-.04em}#story h2{font:14px monospace;letter-spacing:0}#story a{display:inline-block;margin:15px 24px 0 0;font-size:18px;text-decoration:underline;letter-spacing:0}
+@media(max-width:760px){#tag{left:auto;font-size:14px}#rail{bottom:24%;height:63px}footer p{max-width:100%;margin:0}h1{max-width:66vw;font-size:min(7vw,34px)}#story section{display:block}#deck{padding-bottom:10vh}#back{bottom:12px}#deck strong{font-size:20px}#rail .on{border-width:1px}}
+@media(max-height:580px){#deck{gap:3px;padding-bottom:10px}#rail{display:none}.detail .case{top:41%}}
+body{--s:min(46vh,41vw)}#rail button.on{border-bottom:1px solid #888;font-size:15px}#rail:before,#rail:after{content:'';position:absolute;width:100%;height:100%;pointer-events:none}
+#rail button:disabled{color:#777;cursor:default}
+.detail header{background:linear-gradient(var(--bg),transparent);top:0;padding-top:18px}
+.detail .case:after{border:5px double #fffc;background:linear-gradient(125deg,#fff4,#fff1 50%,#fff3);box-shadow:inset 0 0 0 3px #2229,inset 0 0 0 5px #fff8}
+#story{position:relative;background:var(--bg)}
+.case span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:761px){#tag{max-width:calc(46vw - var(--s)*.46)}}
+@media(max-width:760px){#rail{bottom:25%}#tag{max-width:70vw}.detail .case{top:42%}}
+footer button:disabled{opacity:.35;cursor:default}.detail .case{transition:transform .95s cubic-bezier(.18,.78,.18,1),left .95s,top .95s,scale .95s,opacity .4s}
+.detail .case.open{left:67%;scale:.88}
+.detail .case.open:after{background:linear-gradient(120deg,#eee5,#aaa2),repeating-linear-gradient(45deg,#ffffff12 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 6px #2228,inset 0 0 0 8px #fff9,inset 0 0 48px #fff4}
+@media(max-aspect-ratio:6/5){.detail .case.open{left:51%;scale:.465}}
 </style>
 <header><b>RYAN™</b><button id=list>Index</button><button id=about>About</button><a href="https://github.com/its-me-ryan">GITHUB ↗</a><button id=logo aria-label="First project">◎</button><nav><button id=wave>Wave</button><button id=shelf>Shelf</button></nav><button id=theme aria-label="Toggle theme">☼</button></header>
-<main></main><a id=tag target=_blank rel=noopener>View repository ↗</a><section id=rail></section>
+<main></main><a id=tag href="#viewer">View repository ↗</a><section id=rail></section>
 <footer><div aria-live=polite><small></small><h1><a id=project></a></h1></div><p></p><button id=prev aria-label=Previous>←</button><button id=next aria-label=Next>→</button></footer>
-<dialog><button id=close aria-label=Close>✕</button><article></article></dialog>
+<div id=viewer><button id=back>← Back</button><div id=deck><strong></strong><div>Drag to rotate 360° <button id=lid>Open the lid</button></div><button id=more>Scroll for more ↓</button></div><div id=story></div></div><dialog><button id=close aria-label=Close>✕</button><article></article></dialog>
 <script>
 const data=[
-['Hackpad','HACKPAD-','QMK · CAD · PCB','An eight-key macropad with two rotary encoders and per-key RGB lighting. Explore the enclosure, circuit board and firmware.','#354f58','#ffe180'],
-['Semstr','semstr','JavaScript','A semester planner for SNU students. Build a timetable, track deadlines and plan attendance without an account.','#271e25','#ff5747'],
-['H₂S Dosimeter','SSH-HACKATHON-2026-CLAUDEMAX-','HTML · SSH 2026','Team ClaudeMax’s hackathon project pairs an interactive hydrogen sulfide dosimeter page with the team presentation.','#aac7cd','#eefcff'],
-['CS A Level','CS-A-LEVEL','Python','Computer science exercises pairing pseudocode with Python programs, organized by chapter and activity.','#372944','#deabea']]
+['Semstr','semstr','Software','A semester planner for Shiv Nadar University students.','#415459','#ffe697','Classes, deadlines and attendance all follow the same timetable. Each student needs a different one.','Semstr separates lectures, tutorials and labs so students can build a schedule, plan attendance and keep their GPA history together.','JavaScript · Vercel','your semester, sorted'],
+['Photo Album Digitizer','','Software','Turn a video of a family album into individual photographs.','#231e24','#ff6460','A photo can appear in dozens of frames. Hands, glare and turning pages make the sharpest frame hard to pick.','The Python workflow presents candidate frames for review. The person scanning the album chooses which photographs to export.','Python · Video processing','from reel to print'],
+['DIY Macropad','HACKPAD-','Electronics','Eight mechanical keys, two rotary encoders and ten RGB LEDs in a printed enclosure.','#c3d3da','#ffffff','I wanted tactile shortcuts and dial controls without giving up much desk space.','A XIAO RP2040 runs QMK. A two-by-five matrix reads eight switches and the two encoder presses.','RP2040 · QMK · SK6812','eight keys, two dials'],
+['Trisplit Wireless Keyboard','','Electronics','A modular wireless keyboard design with a wired trackpad.','#423936','#ddd5bf','The halves can sit at different angles. Magnets hold the modules together when a single unit works better.','The design gives each half its own battery and charging circuit. The halves communicate wirelessly while the trackpad uses USB.','BLE · CAD · USB','split by design'],
+['LiDAR RC Car','','Robotics','A radio-controlled car that measures distances with LiDAR.','#522829','#ffab79','The car needs to sense its surroundings from the same moving chassis that carries the drive system.','A Raspberry Pi 4 pairs with LiDAR. Each measurement gives a distance along a direction, building up a scan of nearby objects.','Raspberry Pi 4 · LiDAR','a moving point of view'],
+['A4 CoreXY Pen Plotter','','Robotics','A drawing machine designed for an A4 sheet and a parts budget below ₹3,000.','#183d52','#70d4d9','The design aims to cover a full sheet while keeping the moving carriage light and the parts affordable.','Two stationary motors drive a shared belt system. Combining their movements steers the pen along both axes. The design calls for 3D-printed parts.','CoreXY · Motion control','ink in two axes'],
+['Lenovo E-Reader','','Device Mods','An older Lenovo tablet repurposed as an offline reading device.','#564934','#ead4aa','I wanted a quiet place to read books and comics without relying on a connection.','I restored a Lenovo Tab X304L, simplified its launcher and installed KOReader. I rebuilt the library and converted the comic archives for the tablet.','Android · KOReader · ADB','a second chapter'],
+['ACT Android TV','','Device Mods','A simpler home screen for the ACT4K1007 TV box.','#332644','#eab8eb','The interface had to work from the couch with a remote while keeping casting and streaming available.','I configured FLauncher and tested remote navigation, casting and storage on the existing box.','Android TV · FLauncher · ADB','remote control']
+]
 const q=s=>document.querySelector(s),base='https://github.com/its-me-ryan/',modal=q('dialog'),num=i=>String(i+1).padStart(2,'0')
-let index=0,flat=false
+let index=0,flat=false,detail=false,yaw=0
 function art(canvas,[name,,tools,,dark,accent],i){
 canvas.width=canvas.height=900
 let a=canvas.getContext('2d'),g=a.createLinearGradient(0,0,180,900)
 ;[dark,dark,accent,'#fff',accent,dark,dark].forEach((v,j)=>g.addColorStop([0,.14,.24,.28,.31,.43,1][j],v))
 a.fillStyle=g;a.fillRect(0,0,900,900)
 a.strokeStyle='#fff4'
-for(let j=0;j<55;j++){a.beginPath();for(let x=0;x<901;x+=3)a.lineTo(x,165+j*4+Math.sin(x/65+j*.05)*Math.sin(x/190)*60*(i+1));a.stroke()}
+for(let j=0;j<55;j++){a.beginPath();for(let x=0;x<901;x+=3)a.lineTo(x,165+j*4+Math.sin(x/65+j*.05)*Math.sin(x/190)*[38,64,16,92,46,28,80,54][i]);a.stroke()}
 a.textAlign='center';a.fillStyle=i===2?'#153347':'#fff4db'
-a.font='bold 105px monospace';a.fillText(name.toUpperCase(),450,683,690)
+a.font=['bold 99px monospace','italic bold 84px Arial','80px monospace','bold 72px Georgia'][i%4];a.fillText(i===0?name:name.toUpperCase(),450,683,690)
 a.font='italic 44px Georgia';a.fillStyle=i===2?'#153347':accent;a.fillText(tools,450,752)
 a.font='bold 23px monospace';a.fillText('RYAN BHATHIJA    /    RB–0'+num(i),450,115)
 let pixels=a.getImageData(0,0,900,900)
@@ -53,30 +93,54 @@ for(let j=0;j<36;j++){a.rotate(Math.PI/18);a.fillStyle='#ddd9';a.fillRect(50,0,3
 }
 let cases=data.map((p,i)=>{
 let el=document.createElement('button');el.className='case';el.innerHTML='<i style="top:6%;left:13%"></i><i style="bottom:6%;left:13%"></i><i style="top:6%;right:5%"></i><i style="bottom:6%;right:5%"></i><canvas></canvas><span>'+p[0].toUpperCase()+'　 /　RYAN BHATHIJA　 RB–0'+num(i)+'</span>'
-art(el.querySelector('canvas'),p,i);q('main').append(el);el.onclick=()=>i===index?window.open(base+p[1],'_blank','noopener'):show(i)
-let tick=document.createElement('button');tick.textContent='RB–0'+num(i);tick.onclick=()=>show(i);rail.append(tick);return el})
+art(el.querySelector('canvas'),p,i);q('main').append(el);el.setAttribute('aria-label','Open '+p[0]);el.onclick=()=>detail?lid.click():enter(i)
+let tick=document.createElement('button');tick.textContent=num(i);tick.onclick=()=>show(i);rail.append(tick);return el})
+for(let n=-18;n<=25;n++)if(n<0||n>=8){
+let extra=document.createElement('button');extra.disabled=true;extra.setAttribute('aria-hidden','true');extra.dataset.n=n;rail.append(extra)}
 function show(n){
-index=(n+4)%4
+rail.querySelectorAll(':disabled').forEach(el=>{let k=+el.dataset.n-Math.min(7,Math.max(0,n));el.style.transform='translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'})
+
+
+index=Math.min(7,Math.max(0,n))
 cases.forEach((el,i)=>{
-let k=i-index,t=Math.abs(k),x=flat?k*79:k*35,y=flat?0:Math.sign(k)*[0,36,52,62][t]
-el.style.zIndex=10-t;el.style.opacity=t?.85:1
-el.style.transform='translate(-50%,-50%) translate('+x+'%,'+y+'%) perspective(1650px) rotateZ('+(flat?0:k*24-4)+'deg) rotateX('+(flat?0:-31)+'deg) rotateY('+(flat?32:44)+'deg) scale('+(flat?.86:1-t*.08)+')'
-rail.children[i].className=t?'':'on'})
-let [name,path,tools,desc]=data[index]
-project.textContent=name;project.href=tag.href=base+path;q('small').textContent=num(index)+' / 04　 Ryan Bhathija　 '+tools;q('p').textContent=desc
+let k=i-index,t=Math.abs(k),sign=Math.sign(k),x=flat?k*62:sign*[0,32,58,82,104,126,150,175][t],y=flat?0:sign*[0,37,55,68,78,90,102,114][t]
+el.style.zIndex=10-t;el.style.opacity=detail&&t?0:1
+el.inert=detail&&!!t
+el.style.transform=detail&&!t?'translate(-50%,-50%) translate(0%,0%) perspective(1800px) rotateZ(0deg) rotateX(0deg) rotateY('+yaw+'deg) scale(1.25)':
+'translate(-50%,-50%) translate('+x+'%,'+(y+(detail?sign*120:0))+'%) perspective(2400px) rotateZ('+(flat?0:k*(-19)-3)+'deg) rotateX('+(flat?0:-35)+'deg) rotateY('+(flat?(k?63:0):44)+'deg) scale('+(flat?.86:1-t*.068)+')'
+let tick=rail.children[i];tick.className=t?'':'on';tick.style.transform='translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'
+})
+let [name,path,tools,desc,,,problem,build,tech,label]=data[index]
+project.textContent=name;project.href='#viewer';tag.textContent=label;tag.dataset.type='RB–0'+num(index)+' · '+tools.toUpperCase()
+q('small').textContent=num(index)+' / 08　 Ryan Bhathija　 RB–0'+num(index)+'　 '+tools
+q('p').textContent=desc;prev.disabled=index===0;next.disabled=index===7
+q('#deck strong').textContent=name
+story.innerHTML=[['Project',desc],['Design brief',problem],['Build',build],['Tools',tech+'<br>'+(path?'<a href="'+base+path+'">View repository ↗</a>':'')+(index===0?'<a href="https://semstr.vercel.app/">Launch Semstr ↗</a>':'')]].map(([a,b])=>'<section><h2>('+a+')</h2><div>'+b+'</div></section>').join('')+'<button id=another>Next project → '+data[(index+1)%8][0]+'</button>'
+q('#another').onclick=()=>enter((index+1)%8)
 wave.className=flat?'':'active';shelf.className=flat?'active':''}
+function enter(i){scrollTo(0,0);detail=true;yaw=0;document.body.classList.add('detail');cases.forEach(e=>e.classList.remove('open'));lid.textContent='Open the lid';show(i);back.focus({preventScroll:true});scrollTo(0,0)}
+function leave(){scrollTo(0,0);detail=false;document.body.classList.remove('detail');cases[index].classList.remove('open');show(index);cases[index].focus({preventScroll:true})}
+back.onclick=leave;more.onclick=()=>story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+project.onclick=tag.onclick=e=>{e.preventDefault();enter(index)}
+lid.onclick=()=>{lid.textContent=cases[index].classList.toggle('open')?'Close the lid':'Open the lid'}
 wave.onclick=()=>{flat=false;show(index)};shelf.onclick=()=>{flat=true;show(index)}
 theme.onclick=()=>theme.textContent=document.body.classList.toggle('light')?'☾':'☼'
 prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);logo.onclick=()=>show(0)
 q('#close').onclick=()=>modal.close()
-list.onclick=()=>{q('article').replaceChildren();data.forEach(([name],i)=>{let e=document.createElement('button');e.textContent=num(i)+'　'+name;e.onclick=()=>{show(i);modal.close()};q('article').append(e)});modal.showModal()}
-about.onclick=()=>{q('article').innerHTML='<strong>Ryan Bhathija</strong><br><br>I build hardware and software, from custom keyboards to tools for student life.<br><br>Swipe, scroll or use the arrow keys to browse. Select the front disc to open its repository.<br><br><a href="'+base+'">GitHub ↗</a>　 <a href="https://discarchive.art/">Inspired by DISC™ ↗</a>';modal.showModal()}
-onkeydown=e=>{if(!modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowLeft'?-1:1))}
-let last=0,start
-onwheel=e=>{let delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!modal.open&&!e.ctrlKey&&Math.abs(delta)>5&&Date.now()-last>550){show(index+Math.sign(delta));last=Date.now()}}
-let stage=q('main')
-stage.onpointerdown=e=>start=e.clientX
-stage.onpointerup=e=>{if(Math.abs(start-e.clientX)>35){show(index+Math.sign(start-e.clientX));stage.onclick=null;let stop=e=>e.stopPropagation();stage.addEventListener('click',stop,true);setTimeout(()=>stage.removeEventListener('click',stop,true),350)}}
+list.onclick=()=>{q('article').replaceChildren();data.forEach(([name],i)=>{let e=document.createElement('button');e.textContent=num(i)+'　'+name;e.onclick=()=>{modal.close();enter(i)};q('article').append(e)});modal.showModal()}
+about.onclick=()=>{q('article').innerHTML='<strong>Ryan Bhathija</strong><br><br>I build hardware and software, from custom keyboards to tools for student life.<br><br>Swipe, scroll or use the arrow keys to browse. Select the front disc to rotate it, open the lid and explore the build.<br><br><a href="'+base+'">GitHub ↗</a>　 <a href="https://discarchive.art/">Inspired by DISC™ ↗</a>';modal.showModal()}
+
+onkeydown=e=>{if(modal.open)return;if(e.key==='Escape'&&detail)leave();if(['ArrowLeft','ArrowRight'].includes(e.key)){let dir=e.key==='ArrowLeft'?-1:1;if(detail){yaw+=dir*25;show(index)}else show(index+dir)}}
+let last=0,start,origin,held=false,dragged=false
+onwheel=e=>{let delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!detail&&!modal.open&&!e.ctrlKey&&Math.abs(delta)>5&&Date.now()-last>470){show(index+Math.sign(delta));last=Date.now()}}
+for(let stage of [q('main'),rail]){
+stage.onpointerdown=e=>{start=e.clientX;origin=detail?yaw:index;held=true;dragged=false}
+stage.onpointermove=e=>{if(!held)return;let dx=e.clientX-start;if(Math.abs(dx)<6&&!dragged)return;dragged=true
+if(detail){yaw=origin+dx*.65;cases[index].style.transition='none';cases[index].style.transform='translate(-50%,-50%) perspective(1800px) rotateY('+yaw+'deg) scale(1.25)'}
+else show(origin-Math.round(dx/(stage===rail?rail.children[0].offsetWidth:105)))}
+stage.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();dragged=false}},true)}
+onpointercancel=onpointerup=()=>{held=false;cases[index].style.transition=''}
 show(0)
 </script></html>
+
 
