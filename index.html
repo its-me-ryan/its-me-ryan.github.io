@@ -58,6 +58,41 @@ footer button:disabled{opacity:.35;cursor:default}.detail .case{transition:trans
 @media(min-width:761px){.gpu.shelved #rail{top:50%;left:93%;height:70vh;width:80px;transform:translate(-50%,-50%);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}.gpu.shelved #tag{top:25%;left:60%}.gpu.shelved #rail button{bottom:45%;background:none;border:none;border-right:1px solid #8888;padding:0 12px 0 0}.gpu.shelved #rail button:after{left:auto;right:0;height:1px;width:11px;bottom:50%}}
 @media(max-width:760px){#tag:after{font-size:9px}}
 
+.gpu:not(.shelved) #rail{z-index:0;bottom:15%}.gpu:not(.shelved) main{z-index:1;pointer-events:none}.gpu:not(.shelved) #webgl{pointer-events:auto}
+.gpu:not(.shelved):not(.detail) #rail{z-index:2;pointer-events:auto}
+.gpu:not(.shelved) #rail button{width:64px}
+.gpu.detail #back{bottom:12px;padding:11px 16px;font-size:12px;background:#222;color:#fff}
+.gpu.detail #more{margin-bottom:-3px;color:#999}
+.gpu.detail #deck div{animation-delay:1.28s;font-size:16px}
+.gpu.detail #back{animation-delay:.95s}
+.gpu.detail #more{animation-delay:1.12s}
+.gpu #tag{font-size:16px;left:calc(52% + min(25vh,22vw));white-space:nowrap}
+.gpu #tag:after{background:var(--bg)}
+.gpu header,.gpu footer{left:20px;right:20px}
+.gpu #logo{background:repeating-conic-gradient(from 0deg,#aaa 0deg 2deg, transparent 3deg 45deg);width:25px}
+.gpu h1{font-weight:550}
+.gpu footer button{background:#8882;backdrop-filter:blur(12px)}
+.gpu.moving footer div{animation:ink .57s both}
+@keyframes ink{0%{opacity:.1;filter:blur(6px);transform:translateY(5px)}50%{opacity:1;filter:blur(2px)}100%{filter:none;transform:none}}
+@media(max-height:680px) and (min-width:761px){.gpu:not(.shelved) #rail{bottom:30.5%}.gpu footer button{width:40px;height:40px}.gpu h1{font-size:5.1vw}}
+@media(max-width:760px){.gpu #tag{left:auto;right:5%;font-size:14px}.gpu:not(.shelved) #rail{bottom:24%}.gpu header,.gpu footer{left:4%;right:4%}.gpu:not(.shelved) #rail button{width:48px}}
+body.gpu #tag{top:15.5%}
+body.gpu:not(.shelved) #tag{left:min(calc(52% + 27vh),calc(100% - 225px))}
+.gpu #tag:before,.gpu.detail #deck div:before{width:41px;height:39px}
+.gpu #tag{font-size:16px;line-height:1.14}
+.gpu #tag:after{font-size:10px}
+.gpu.detail #deck div{font:italic 17px Georgia}
+.gpu.detail #more{margin-bottom:4px}
+.gpu.detail #back{height:36px;width:84px}
+.gpu header a{min-width:111px;text-align:center}
+@media(max-height:680px) and (min-width:761px){body.gpu #tag{top:10.5%}}
+@media(max-width:760px){body.gpu:not(.shelved) #tag{left:auto;right:5%}}
+body.gpu.detail #deck div{font-family:Georgia,serif}
+.gpu #tag:before{box-shadow:none}
+.gpu #tag{border-left:4px solid var(--fg)}
+.gpu #tag:after{background:var(--bg);white-space:nowrap}
+@media(max-height:680px) and (min-width:761px){.gpu footer{bottom:20px}.gpu footer small{font-size:12px}}
+
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:absolute;inset:0;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;touch-action:none}
 .gpu .case{display:none}
 .gpu.detail main{position:fixed;inset:0}
@@ -120,6 +155,7 @@ let tick=document.createElement('button');tick.textContent=num(i);tick.onclick=(
 for(let n=-18;n<=25;n++)if(n<0||n>=8){
 let extra=document.createElement('button');extra.disabled=true;extra.setAttribute('aria-hidden','true');extra.dataset.n=n;rail.append(extra)}
 function show(n){
+if(!detail&&n!==index){document.body.classList.remove('moving');void project.offsetWidth;document.body.classList.add('moving')}
 rail.querySelectorAll(':disabled').forEach(el=>{let k=+el.dataset.n-Math.min(7,Math.max(0,n));el.style.transform=flat&&innerWidth>760?'translate(-50%,'+(k*46)+'px)':'translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'})
 
 
@@ -185,13 +221,13 @@ studio.mapping=T.EquirectangularReflectionMapping
 let pm=new T.PMREMGenerator(renderer),env=pm.fromEquirectangular(studio)
 scene.environment=env.texture;pm.dispose();studio.dispose()
 const mat=(color,roughness,metalness,opt={})=>new T.MeshStandardMaterial({color,roughness,metalness,...opt})
-const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x181719,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.27,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0x999ca1,.14,.85,{envMapIntensity:1.85})
+const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x151515,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.19,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0xbec1c5,.09,.91,{envMapIntensity:1.85})
 const scuffs=texture(768,768,(a,w,h)=>{a.fillStyle='#eee';a.fillRect(0,0,w,h);for(let j=0;j<680;j++){a.strokeStyle='rgba(30,33,37,'+Math.random()*.56+')';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*36-18,y+Math.random()*30-15);a.stroke()}})
-const glass=new T.MeshPhysicalMaterial({color:0x727881,transparent:true,opacity:.085,roughness:.16,roughnessMap:scuffs,metalness:.13,clearcoat:1,clearcoatRoughness:.13,side:T.DoubleSide,depthWrite:false})
+const glass=new T.MeshPhysicalMaterial({color:0x65666c,transparent:true,opacity:.085,roughness:.16,roughnessMap:scuffs,metalness:.13,clearcoat:1,clearcoatRoughness:.13,side:T.DoubleSide,depthWrite:false})
 const unit=new T.BoxGeometry(),circle=new T.CircleGeometry(1,128)
 function mesh(root,geo,m,x=0,y=0,z=0){let el=new T.Mesh(geo,m);el.position.set(x,y,z);root.add(el);return el}
 function box(root,m,x,y,z,w,h,d){let el=mesh(root,unit,m,x,y,z);el.scale.set(w,h,d);return el}
-let glint=new T.MeshBasicMaterial({color:0xe6e9ee,transparent:true,opacity:.76,depthWrite:false})
+let glint=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.76,depthWrite:false})
 let rings=new Map()
 function ring(root,m,x,y,z,r,t){
 let k=r+':'+t;if(!rings.has(k))rings.set(k,new T.TorusGeometry(r,t,6,r>.8?128:48))
@@ -214,55 +250,106 @@ for(let j=0;j<64;j++)a.fillRect(747+j*3.4,750,Math.random()*3,83)})
 let foil=texture(768,768,(a,w,h)=>{
 let g=a.createConicGradient(0,384,384)
 ;['#e8ebee','#f0cadd','#bdf7f4','#fcffbd','#fff','#eee','#c5cde4','#beffdb','#efbcfe','#ecffff','#e8ebee'].forEach((c,j)=>g.addColorStop(j/10,c))
-a.fillStyle=g;a.fillRect(0,0,w,h)
+a.fillStyle=g;a.fillRect(0,0,w,h);a.fillStyle="#646873b8";a.fillRect(0,0,w,h)
 for(let j=0;j<380;j+=2){a.strokeStyle='rgba(0,0,0,.045)';a.beginPath();a.arc(384,384,j,0,7);a.stroke()}
 })
-mesh(root,circle,mat(0xffffff,.22,.33,{map:foil,side:T.DoubleSide,emissiveMap:foil,emissive:0x888888}),.087,0,-.095).scale.setScalar(.914)
-mesh(root,circle,new T.MeshBasicMaterial({color:0x19191b,side:T.DoubleSide}),.087,0,-.1).scale.setScalar(.212)
-ring(root,edge,.087,0,-.096,.119,.012)
+mesh(root,circle,new T.ShaderMaterial({side:T.DoubleSide,vertexShader:`
+varying vec2 p; varying vec3 eye; varying vec3 n;
+void main(){p=uv-.5;vec4 v=modelViewMatrix*vec4(position,1.);eye=-v.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
+fragmentShader:`varying vec2 p;varying vec3 eye;varying vec3 n;
+void main(){
+vec3 v=normalize(eye);vec3 r=reflect(-v,normalize(n));
+float a=atan(p.y,p.x)+r.x*.78+r.y*.42-.49;
+float sector=pow(abs(cos(a)),33.);
+vec3 prism=.5+.5*cos(vec3(0.,2.09,4.18)+a*9.+length(p)*4.);
+float edge=pow(1.-abs(dot(v,normalize(n))),2.);
+float glint=pow(max(0.,dot(r,normalize(vec3(.7,.05,.7)))),30.);
+vec3 c=vec3(.157,.163,.182)+edge*.76+prism*sector*.29+glint*.75;
+gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`}),.087,0,-.095).scale.setScalar(.914)
+mesh(root,circle,new T.MeshBasicMaterial({color:0x19191b,side:T.DoubleSide}),.087,0,-.1).scale.setScalar(.36)
+mesh(root,circle,new T.MeshBasicMaterial({color:0x48474a,side:T.DoubleSide}),.087,0,-.103).scale.setScalar(.278)
+ring(root,glint,.087,0,-.104,.254,.004)
+ring(root,edge,.087,0,-.105,.119,.012)
+for(let j=0;j<18;j++){let a=j*PI/9;box(root,edge,.087+.086*Math.cos(a),.086*Math.sin(a),-.11,.055,.011,.012).rotation.z=a}
+
 ring(root,silver,.087,0,-.096,.91,.008)
-mesh(root,new T.PlaneGeometry(.157,1.9),new T.MeshBasicMaterial({map:print}),-1.04,0,-.092).rotation.y=PI
+
 let side=texture(1000,86,(a,w,h)=>{a.fillStyle=p[4];a.fillRect(0,0,w,h);a.fillStyle=p[5];a.font='bold 50px monospace';a.fillText(p[0].toUpperCase(),19,60,722);a.font='36px monospace';a.fillText('RB–0'+num(i),818,56)})
-let ink=new T.MeshBasicMaterial({map:side})
+let ink=new T.MeshBasicMaterial({map:side});mesh(root,new T.PlaneGeometry(1.91,.163),ink,-1.04,0,-.093).rotation.set(0,PI,-PI/2)
 mesh(root,new T.PlaneGeometry(1.91,.163),ink,-1.042,0,.057).rotation.z=-PI/2
 let spine=mesh(root,new T.PlaneGeometry(1.91,.145),ink,-1.146,0,0)
 spine.rotation.set(0,-PI/2,-PI/2)
 for(let sign of [-1,1]){
 box(root,edge,0,sign*.994,0,2.2,.015,.134)
 box(root,clear,sign*1.131,0,0,.02,1.91,.16)
-box(root,silver,sign*1.124,0,.061,.006,1.91,.007)
+box(root,silver,sign*1.124,0,.061,.004,1.91,.006)
 box(root,clear,-1.035,sign*.933,.046,.19,.108,.092)
 for(let s of [-1,1]){
 let x=.089+s*.688,y=sign*.672
-ring(root,charcoal,x,y,.009,.202,.018);ring(root,silver,x,y,.014,.18,.003)
+ring(root,charcoal,x,y,.009,.202,.018);ring(root,glint,x,y,-.09,.185,.004)
+ring(root,glint,x,y,-.09,.212,.005)
+ring(root,glint,x,y,.021,.18,.004)
+ring(root,glint,x,y,.017,.211,.007)
 }}
 ring(root,charcoal,.087,0,.015,.939,.025);ring(root,edge,.087,0,.031,.926,.009)
 const label=new T.CanvasTexture(el.querySelector('canvas'));label.colorSpace=T.SRGBColorSpace;label.anisotropy=8
 const disc=mesh(root,circle,mat(0xffffff,.45,.12,{map:label,envMapIntensity:.56}),.087,0,.041);disc.scale.setScalar(.909)
 ring(root,silver,.087,0,.042,.906,.006)
 mesh(root,circle,charcoal,.087,0,.043).scale.setScalar(.231)
-ring(root,edge,.087,0,.05,.229,.006)
-ring(root,edge,.087,0,.054,.125,.009)
+ring(root,charcoal,.087,0,.05,.229,.008)
+ring(root,edge,.087,0,.054,.125,.004)
 for(let j=0;j<18;j++){let a=j*PI/9;box(root,edge,.087+.084*Math.cos(a),.084*Math.sin(a),.06,.069,.012,.021).rotation.z=a}
 root.add(hinge);hinge.position.set(-.955,0,.099)
 mesh(hinge,coverGeo,glass,1.041,0,0)
+const sheen=texture(384,384,(a,w,h)=>{
+let g=a.createRadialGradient(w*.05,h*.04,0,w*.05,h*.04,w*.61)
+g.addColorStop(0,'#ffffff55');g.addColorStop(1,'#ffffff00')
+a.fillStyle=g;a.fillRect(0,0,w,h)
+for(let j=0;j<170;j++){a.strokeStyle='rgba(255,255,255,.11)';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*11-5,y+Math.random()*11-5);a.stroke()}})
+mesh(hinge,new T.PlaneGeometry(2.04,1.934),new T.MeshBasicMaterial({map:sheen,transparent:true,opacity:.67,side:T.DoubleSide,depthWrite:false}),1.04,0,.019)
+
 for(let s of [-1,1]){
+box(root,glint,0,s*.986,-.087,2.2,.008,.005)
+box(root,glint,s*1.117,0,-.088,.006,1.9,.005)
+box(root,glint,0,s*.99,.033,2.21,.004,.005)
+box(root,glint,s*1.131,0,.035,.006,1.89,.006)
+box(hinge,glint,1.04,s*.941,.015,1.99,.003,.006)
 box(hinge,glint,1.04,s*.975,.018,2.01,.0045,.005)
 box(hinge,glint,1.04+s*1.024,0,.017,.004,1.9,.006)
 box(root,glint,0,s*.992,-.05,2.18,.005,.006)
 box(root,glint,s*1.124,0,-.053,.005,1.9,.005)
-box(hinge,clear,1.04,s*.978,-.024,2.02,.033,.073)
+box(hinge,clear,1.04,s*.978,-.024,2.02,.023,.073)
 box(hinge,silver,1.04,s*.985,.01,2.005,.006,.008)
-box(hinge,edge,1.04+s*1.032,0,-.018,.012,1.906,.056)
+box(hinge,edge,1.04+s*1.032,0,-.018,.012,1.906,.035)
 box(hinge,silver,1.04+s*1.028,0,.01,.004,1.89,.009)
 box(hinge,clear,2.051,s*.67,-.006,.061,.194,.056)
 box(hinge,edge,-.065,s*.97,-.03,.161,.031,.073)
 }
+// Merge rigid fixtures per material; keep the hinge independently articulated.
+for(let part of [root,hinge]){
+let sets=new Map()
+for(let item of part.children)if(item.isMesh){
+if(!sets.has(item.material))sets.set(item.material,[])
+sets.get(item.material).push(item)}
+for(let [material,items] of sets){
+if(items.length<2)continue
+let joined=new T.BufferGeometry(),arrays={position:[],normal:[],uv:[]}
+for(let item of items){
+item.updateMatrix()
+let geo=item.geometry.index?item.geometry.toNonIndexed():item.geometry.clone()
+geo.applyMatrix4(item.matrix)
+for(let attr in arrays)arrays[attr].push(...geo.attributes[attr].array)
+part.remove(item);geo.dispose()}
+for(let attr in arrays)joined.setAttribute(attr,new T.Float32BufferAttribute(arrays[attr],attr==='uv'?2:3))
+mesh(part,joined,material)
+}}
 root.traverse(o=>o.userData.id=i)
 return {root,hinge,disc,tray}
 })
 const ray=new T.Raycaster(),mouse=new T.Vector2()
-let ratio=1,H=1,W=1,frame=0,old=0,position=0,target=0,focus=0,cover=0,shelved=0,spin=0,pitch=0,tilt=0,overX=0,overY=0,shine=0,pressed=null,swiped=false,settle,turn=0
+let ratio=1,H=1,W=1,frame=0,old=0,position=0,target=0,focus=0,cover=0,shelved=0,spin=0,pitch=0,tilt=0,overX=0,overY=0,shine=0,pressed=null,swiped=false,settle,turn=0,reentry=0,previousDetail=false,scrollVelocity=0
 let reduce=matchMedia('(prefers-reduced-motion: reduce)')
 function resize(){
 W=stage.clientWidth;H=stage.clientHeight;ratio=W/H;camera.aspect=ratio;camera.updateProjectionMatrix()
@@ -275,40 +362,73 @@ return ray.intersectObjects(groups.filter(g=>g.root.visible).map(g=>g.root),true
 function wake(){if(!frame)frame=requestAnimationFrame(render)}
 function render(now){
 frame=0
-let dt=Math.min(.095,(now-old)/1000||.016);old=now
+let dt=old?Math.min(.18,(now-old)/1000):0;old=now
 let pending=false
 function follow(a,b,s){if(reduce.matches||Math.abs(b-a)<.00045)return b;pending=true;return mix(a,b,1-Math.exp(-dt*s))}
 function progress(a,b,d){if(reduce.matches||a===b)return b;pending=true;return a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt/d)}
-position=follow(position,target,pressed?23:9)
+if(previousDetail!==detail){
+if(!detail){reentry=1;focus=cover=spin=tilt=0}
+else reentry=0
+previousDetail=detail
+}
+reentry=progress(reentry,0,1.04)
+let prior=position
+position=follow(position,target,pressed?22:detail?13:6.1)
+scrollVelocity=follow(scrollVelocity,Math.min(1,Math.abs(prior-position)/Math.max(.001,dt)*.3),12)
+
 shelved=follow(shelved,flat?1:0,8)
-focus=progress(focus,detail?1:0,1.18)
-cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,.92)
+focus=progress(focus,detail?1:0,1.27)
+cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,.555)
 spin=follow(spin,yaw*rad,pressed?29:9);tilt=follow(tilt,pitch,17);shine=follow(shine,overX,6)
-let f=ease((focus-.31)/.69),apart=ease(focus/.57),o=ease(cover),small=ratio<.92
-let size=Math.min(.46,ratio*.73),inspect=Math.min(.552,ratio*.83)
-let openSize=Math.min(.46,ratio*.47)
+let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,2.65),small=ratio<.92
+if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*5)}
+else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
+let energy=1-f
+ambient.intensity=1.25+energy*.64
+key.intensity=1.18+energy*.85
+glass.opacity=.048+energy*.173
+glass.color.setRGB(.36,.33,.30)
+glint.opacity=.42+.55*energy
+charcoal.color.setRGB(.012+.035*energy,.011+.031*energy,.012+.029*energy)
+let size=Math.min(.485,ratio*.73),inspect=Math.min(.557,ratio*.83)
+let openSize=Math.min(.466,ratio*.456)
 camera.position.z=2.28/(size*2*Math.tan(13*rad))
 const full=2.28/size
 key.position.x=-4+shine*3
 let scroll=detail?clamp(scrollY/H):0
 groups.forEach(({root,hinge,disc},i)=>{
-let k=i-position,t=Math.abs(k),sg=Math.sign(k),chosen=i===index,go=chosen?f:0,split=chosen?0:apart,ds=i<index?-1:1
+let k=i-position,t=Math.abs(k),sg=Math.sign(k),chosen=i===index,go=chosen?f:0,ds=i<index?-1:1,split=chosen?0:ease((apart-.018*Math.min(t,3))/(ds<0?.51:.635))
 root.visible=split<.995&&t<7.9
 if(!root.visible)return
-let z=-(1-shelved)*camera.position.z*(Math.pow(1.32,t)-1),scale=(camera.position.z-z)/camera.position.z
-let x=mix(.026*ratio+size*(k<0?.421*k:.297*k),(.168*k)*Math.min(1,ratio/.85),shelved)
-let y=mix(.098+(k<0?.052*t-.059*Math.min(t,1):-.33*(1-Math.exp(-.61*t))-.011*t),0,shelved)
-x+=ds*split*(ratio+.38);y-=ds*split*.44
-let ang=mix((k<0?-.27*Math.min(t,2.6):.325*k)+.025,0,shelved),rx=mix(-.655+Math.min(0.94,Math.max(0,-k)*.29),0,shelved),ry=mix(-.805-Math.min(.16,Math.max(0,-k)*.12),PI/2+Math.tanh(k)*.082,shelved)
-let s=mix(Math.max(.57,1-t*.052),1.18+.158*Math.max(0,1-t),shelved)
+// Adjacent case centres occupy disjoint depth intervals even at fractional scroll positions.
+let depth=Math.pow(1.46,k*(1-shelved)),z=camera.position.z*(1-depth),scale=depth
+let entry=ease(reentry*(.90-.033*Math.max(-4,Math.min(4,k))))
+
+let x=mix(.026*ratio+size*(k<0?.429*k:.305*k),(.168*k)*Math.min(1,ratio/.85),shelved)
+let y=mix(.098+(k<0?.083*t-.061*Math.min(t,1):-.314*(1-Math.exp(-.56*t))-.013*t),0,shelved)
+x+=ds*split*(ratio+.16)+entry*(ratio+.52);y-=ds*split*(ds<0?.48:.87)+entry*.73
+let ang=mix((k<0?-.294*Math.min(t,1.65):.334*k)+.045,0,shelved),rx=mix(-.635+Math.min(.58,Math.max(0,-k)*.158),0,shelved),ry=mix(-.801-Math.min(.23,Math.max(0,-k)*.108),PI/2+Math.tanh(k)*.082,shelved)
+let s=mix(Math.max(.57,1-t*.028),1.18+.158*Math.max(0,1-t),shelved)
 let width=mix(inspect,openSize,o)
-root.position.set(mix(x*scale,o*width*.415,go)*full,mix(y*scale,(small?.044:0)+scroll*.14,go)*full,mix(z,0,go))
-root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.31),go))
-root.rotation.set(mix(rx,tilt+.018+scroll*.5,go),mix(ry,spin+.055-.035*o+scroll*.72,go),mix(ang,0,go),'ZXY')
-hinge.rotation.y=chosen?-o*2.78:0
+let sway=Math.sin(go*PI)
+let upright=chosen?ease((focus-.367)/.281):0
+let settleY=chosen?ease((focus-.352)/.353):0
+ang+=entry*1.43
+let turnY=mix(ry,spin+.065-.011*o+scroll*.72-2*PI,go-.032*sway-.025*Math.sin(2*PI*go))
+
+root.position.set(mix(x*scale,o*width*.395-.041*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*.14,settleY)*full,mix(z,0,go))
+root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.31),settleY))
+root.rotation.set(mix(rx,tilt+.018+scroll*.5,upright),turnY,mix(ang,0,upright),'ZXY')
+hinge.rotation.y=chosen?-o*2.95:0
+hinge.scale.x=1+.136*(chosen?o:0)
+hinge.rotation.x=chosen?-.051*Math.sin(o*PI):0
 })
+if(!flat&&!detail){
+for(let tick of rail.children){
+let k=Number(tick.dataset.n??tick.textContent)-position-(tick.disabled?0:1)
+tick.style.transition='none';tick.style.transform='translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'}}
 renderer.render(scene,camera)
-if(pending)wake()
+if(pending)wake();else old=0
 }
 function navigate(n){target=Math.max(0,Math.min(7,n));let j=Math.round(target);if(index!==j){show(j);target=Math.max(0,Math.min(7,n))}wake()}
 function snapTo(){clearTimeout(settle);settle=setTimeout(()=>navigate(Math.round(target)),155)}
@@ -327,7 +447,9 @@ if(!swiped&&i!=null){if(detail){yaw=0;pitch=0;lid.click()}else enter(i)}else if(
 stage.onpointercancel=()=>{pressed=null;if(!detail)snapTo()}
 window.onpointerup=()=>{held=false}
 window.onwheel=e=>{if(detail||modal.open||e.ctrlKey)return;let delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
-navigate(target+Math.max(-1,Math.min(1,delta*(e.deltaMode?30:1)/115)));snapTo()}
+let distance=delta*(e.deltaMode?30:1)
+let impulse=Math.abs(distance)>=85?Math.sign(distance):distance/115
+navigate(target+impulse);snapTo()}
 window.addEventListener('scroll',wake,{passive:true});window.addEventListener('resize',resize)
 document.addEventListener('click',wake);window.addEventListener('keydown',wake)
 const originalShow=show
