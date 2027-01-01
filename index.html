@@ -259,12 +259,12 @@ void main(){p=uv-.5;vec4 v=modelViewMatrix*vec4(position,1.);eye=-v.xyz;n=normal
 fragmentShader:`varying vec2 p;varying vec3 eye;varying vec3 n;
 void main(){
 vec3 v=normalize(eye);vec3 r=reflect(-v,normalize(n));
-float a=atan(p.y,p.x)+r.x*.78+r.y*.42-.49;
+float a=atan(p.y,p.x)+r.x*.16+r.y*.15-.49;
 float sector=pow(abs(cos(a)),33.);
-vec3 prism=.5+.5*cos(vec3(0.,2.09,4.18)+a*9.+length(p)*4.);
+vec3 prism=.5+.5*cos(vec3(0.,2.09,4.18)+a*6.+length(p)*1.8+1.7);
 float edge=pow(1.-abs(dot(v,normalize(n))),2.);
-float glint=pow(max(0.,dot(r,normalize(vec3(.7,.05,.7)))),30.);
-vec3 c=vec3(.157,.163,.182)+edge*.76+prism*sector*.29+glint*.75;
+float glint=pow(max(0.,dot(r,normalize(vec3(.95,.05,.28)))),58.);
+vec3 c=vec3(.133,.141,.158)+edge*.74+prism*sector*.22+glint*.055;
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`}),.087,0,-.095).scale.setScalar(.914)
@@ -288,8 +288,8 @@ box(root,silver,sign*1.124,0,.061,.004,1.91,.006)
 box(root,clear,-1.035,sign*.933,.046,.19,.108,.092)
 for(let s of [-1,1]){
 let x=.089+s*.688,y=sign*.672
-ring(root,charcoal,x,y,.009,.202,.018);ring(root,glint,x,y,-.09,.185,.004)
-ring(root,glint,x,y,-.09,.212,.005)
+ring(root,charcoal,x,y,.009,.202,.018);ring(root,glint,x,y,-.089,.185,.0025)
+ring(root,glint,x,y,-.089,.212,.0035)
 ring(root,glint,x,y,.021,.18,.004)
 ring(root,glint,x,y,.017,.211,.007)
 }}
@@ -414,9 +414,9 @@ let sway=Math.sin(go*PI)
 let upright=chosen?ease((focus-.367)/.281):0
 let settleY=chosen?ease((focus-.352)/.353):0
 ang+=entry*1.43
-let turnY=mix(ry,spin+.065-.011*o+scroll*.72-2*PI,go-.032*sway-.025*Math.sin(2*PI*go))
+let turnY=mix(ry,spin+.065-.011*o+scroll*.72-2*PI,go-.021*sway-.047*Math.sin(2*PI*go))
 
-root.position.set(mix(x*scale,o*width*.395-.041*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*.14,settleY)*full,mix(z,0,go))
+root.position.set(mix(x*scale,o*width*.395-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*.14,settleY)*full,mix(z,0,go))
 root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.31),settleY))
 root.rotation.set(mix(rx,tilt+.018+scroll*.5,upright),turnY,mix(ang,0,upright),'ZXY')
 hinge.rotation.y=chosen?-o*2.95:0
@@ -459,6 +459,7 @@ screen.addEventListener('webglcontextrestored',()=>{document.body.classList.add(
 stage.append(screen);document.body.classList.add('gpu');resize()
 }
 if(window.THREE)try{buildScene(THREE)}catch(error){console.error(error)}
+
 
 </script></html>
 
