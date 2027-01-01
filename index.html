@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ryan Bhathija — Project Archive</title>
+<meta name=description content="Explore Ryan Bhathija’s hardware, software and engineering projects on GitHub.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);--bg:#000;--fg:white;font:13px Arial;overflow:hidden;transition:background .4s}body.light{--bg:#eee;--fg:black}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;background:none;border:none;padding:0}button:hover,a:hover{opacity:.78}
+header,footer{position:fixed;left:1.2%;right:1.2%;display:flex;align-items:center;gap:18px;z-index:30}header{top:20px}header>b{letter-spacing:-1px;font-size:16px}header a{background:#ffca07;color:black;border-radius:24px;padding:7px 13px;font:bold 12px monospace}nav{margin-left:auto;background:#8882;border-radius:7px;padding:3px}nav button,#theme{padding:8px 13px;color:#888;border-radius:5px}.active{background:#8883;color:var(--fg)}#theme{font-size:20px;background:#8882;border-radius:50%;margin-left:-12px;padding:6px;width:36px}
+#logo{position:absolute;left:50%;transform:translateX(-50%);border:1px solid #888;font:24px/22px Arial;color:#aaa}
+main{position:fixed;inset:0;touch-action:none;--s:min(44vh,41vw);overflow:hidden}
+.case{position:absolute;width:var(--s);aspect-ratio:1.12;left:50%;top:41%;transition:transform .82s cubic-bezier(.21,.76,.21,1),opacity .6s;transform-style:preserve-3d;border-radius:2%;background:linear-gradient(120deg,#ffffff60,#22232be8 42%,#62584fe6);border:3px double #eee;box-shadow:inset 0 0 0 5px #2229,inset 0 0 0 7px #fff8,3px 4px #888,6px 7px #222,10px 10px #bbb,19px 18px #34363e,20px 19px #aaa,25px 30px 35px #0007}
+.case:after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,#fff2,transparent 44%,#fff2 64%,transparent 65%),linear-gradient(90deg,transparent 95%,#fff5 95.5%,#0006 96%,transparent 97%);border:6px ridge #eee6;border-radius:2%}
+canvas{position:absolute;width:84%;left:11%;top:3%;border-radius:50%;border:5px double #ddd;box-shadow:0 0 0 3px #111,0 0 0 6px #fff6,0 0 0 8px #1119,0 8px 16px #0009}
+.case i{position:absolute;width:20%;height:20%;border:7px double #eee9;box-shadow:0 0 0 2px #111, inset 0 0 0 3px #1119;border-radius:50%}
+.case span{writing-mode:vertical-rl;position:absolute;inset:2% auto 2% 1%;width:7%;background:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 4px),#151619;color:white;font:bold calc(var(--s)*.034) monospace;line-height:1.8;letter-spacing:.07em;border:3px ridge #ccc}
+#tag{position:absolute;top:16%;left:calc(50% + var(--s)*.48);z-index:20;font:italic 18px Georgia;background:var(--fg);color:var(--bg);padding:2px 7px}
+#tag:before{content:"";position:absolute;right:100%;top:50%;border-top:1px solid var(--fg);border-left:1px solid var(--fg);width:42px;height:36px;transform:skew(-40deg) translateX(-15px)}
+#rail{position:fixed;bottom:15%;width:100%;height:62px;display:flex;justify-content:center;gap:5vw;z-index:21;background:repeating-linear-gradient(90deg,#8888 0 1px,transparent 1px 13px) bottom center/100% 9px no-repeat;border-bottom:1px solid #8886;clip-path:ellipse(65% 100% at 50% 0);background-color:transparent}
+#rail button{font:bold 12px monospace;color:#999;text-shadow:0 0 4px var(--bg)}#rail .on{color:var(--fg);border-bottom:14px solid;font-size:15px}
+footer{bottom:20px;align-items:end}small{font:12px monospace}h1{margin:8px 0 0;font:600 4.35vw/.95 Arial;letter-spacing:-.065em}p{margin:0 0 0 auto;max-width:28vw;line-height:1.5;opacity:.74}footer button{border:1px solid #8886;background:#8882;width:48px;height:48px;border-radius:8px;font-size:21px}#next{margin-left:-12px}
+dialog{background:var(--bg);color:inherit;border:1px solid #8887;border-radius:14px;padding:25px;width:min(90%,420px);font-size:17px;line-height:1.55}dialog::backdrop{background:#1119;backdrop-filter:blur(12px)}dialog button{display:block;padding:10px 0;text-align:left}#close{float:right}dialog a{text-decoration:underline}
+@media(max-width:760px){header,footer{left:4%;right:4%;gap:10px}header{font-size:12px}header a,#logo{display:none}nav button{padding:7px}#theme{margin-left:-5px}main{--s:min(72vw,39dvh)}#tag{left:auto;right:5%;top:14%;font-size:14px}footer{flex-wrap:wrap;align-items:center}footer div{margin-right:auto}h1{font-size:8vw}p{order:4;max-width:100%;width:100%;min-height:58px}small{font-size:10px}footer button{width:36px;height:36px}#next{margin-left:-6px}#rail{bottom:23%;background-color:var(--bg);height:44px}#rail button{font-size:10px}#rail .on{font-size:12px;border-width:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><b>RYAN™</b><button id=list>Index</button><button id=about>About</button><a href="https://github.com/its-me-ryan">GITHUB ↗</a><button id=logo aria-label="First project">◎</button><nav><button id=wave>Wave</button><button id=shelf>Shelf</button></nav><button id=theme aria-label="Toggle theme">☼</button></header>
+<main></main><a id=tag target=_blank rel=noopener>View repository ↗</a><section id=rail></section>
+<footer><div aria-live=polite><small></small><h1><a id=project></a></h1></div><p></p><button id=prev aria-label=Previous>←</button><button id=next aria-label=Next>→</button></footer>
+<dialog><button id=close aria-label=Close>✕</button><article></article></dialog>
+<script>
+const data=[
+['Hackpad','HACKPAD-','QMK · CAD · PCB','An eight-key macropad with two rotary encoders and per-key RGB lighting. Explore the enclosure, circuit board and firmware.','#354f58','#ffe180'],
+['Semstr','semstr','JavaScript','A semester planner for SNU students. Build a timetable, track deadlines and plan attendance without an account.','#271e25','#ff5747'],
+['H₂S Dosimeter','SSH-HACKATHON-2026-CLAUDEMAX-','HTML · SSH 2026','Team ClaudeMax’s hackathon project pairs an interactive hydrogen sulfide dosimeter page with the team presentation.','#aac7cd','#eefcff'],
+['CS A Level','CS-A-LEVEL','Python','Computer science exercises pairing pseudocode with Python programs, organized by chapter and activity.','#372944','#deabea']]
+const q=s=>document.querySelector(s),base='https://github.com/its-me-ryan/',modal=q('dialog'),num=i=>String(i+1).padStart(2,'0')
+let index=0,flat=false
+function art(canvas,[name,,tools,,dark,accent],i){
+canvas.width=canvas.height=900
+let a=canvas.getContext('2d'),g=a.createLinearGradient(0,0,180,900)
+;[dark,dark,accent,'#fff',accent,dark,dark].forEach((v,j)=>g.addColorStop([0,.14,.24,.28,.31,.43,1][j],v))
+a.fillStyle=g;a.fillRect(0,0,900,900)
+a.strokeStyle='#fff4'
+for(let j=0;j<55;j++){a.beginPath();for(let x=0;x<901;x+=3)a.lineTo(x,165+j*4+Math.sin(x/65+j*.05)*Math.sin(x/190)*60*(i+1));a.stroke()}
+a.textAlign='center';a.fillStyle=i===2?'#153347':'#fff4db'
+a.font='bold 105px monospace';a.fillText(name.toUpperCase(),450,683,690)
+a.font='italic 44px Georgia';a.fillStyle=i===2?'#153347':accent;a.fillText(tools,450,752)
+a.font='bold 23px monospace';a.fillText('RYAN BHATHIJA    /    RB–0'+num(i),450,115)
+let pixels=a.getImageData(0,0,900,900)
+for(let j=0;j<pixels.data.length;j+=4){let n=Math.random()*48-24;for(let k=0;k<3;k++)pixels.data[j+k]+=n}
+a.putImageData(pixels,0,0)
+a.translate(450,450)
+for(let r of [447,440,430,146,135,99,89,57,46]){a.beginPath();a.arc(0,0,r,0,7);a.strokeStyle='#ddd';a.lineWidth=3;if(r===135||r===46){a.fillStyle='#17171b';a.fill()}a.stroke()}
+for(let j=0;j<36;j++){a.rotate(Math.PI/18);a.fillStyle='#ddd9';a.fillRect(50,0,34,5)}
+}
+let cases=data.map((p,i)=>{
+let el=document.createElement('button');el.className='case';el.innerHTML='<i style="top:6%;left:13%"></i><i style="bottom:6%;left:13%"></i><i style="top:6%;right:5%"></i><i style="bottom:6%;right:5%"></i><canvas></canvas><span>'+p[0].toUpperCase()+'　 /　RYAN BHATHIJA　 RB–0'+num(i)+'</span>'
+art(el.querySelector('canvas'),p,i);q('main').append(el);el.onclick=()=>i===index?window.open(base+p[1],'_blank','noopener'):show(i)
+let tick=document.createElement('button');tick.textContent='RB–0'+num(i);tick.onclick=()=>show(i);rail.append(tick);return el})
+function show(n){
+index=(n+4)%4
+cases.forEach((el,i)=>{
+let k=i-index,t=Math.abs(k),x=flat?k*79:k*35,y=flat?0:Math.sign(k)*[0,36,52,62][t]
+el.style.zIndex=10-t;el.style.opacity=t?.85:1
+el.style.transform='translate(-50%,-50%) translate('+x+'%,'+y+'%) perspective(1650px) rotateZ('+(flat?0:k*24-4)+'deg) rotateX('+(flat?0:-31)+'deg) rotateY('+(flat?32:44)+'deg) scale('+(flat?.86:1-t*.08)+')'
+rail.children[i].className=t?'':'on'})
+let [name,path,tools,desc]=data[index]
+project.textContent=name;project.href=tag.href=base+path;q('small').textContent=num(index)+' / 04　 Ryan Bhathija　 '+tools;q('p').textContent=desc
+wave.className=flat?'':'active';shelf.className=flat?'active':''}
+wave.onclick=()=>{flat=false;show(index)};shelf.onclick=()=>{flat=true;show(index)}
+theme.onclick=()=>theme.textContent=document.body.classList.toggle('light')?'☾':'☼'
+prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);logo.onclick=()=>show(0)
+q('#close').onclick=()=>modal.close()
+list.onclick=()=>{q('article').replaceChildren();data.forEach(([name],i)=>{let e=document.createElement('button');e.textContent=num(i)+'　'+name;e.onclick=()=>{show(i);modal.close()};q('article').append(e)});modal.showModal()}
+about.onclick=()=>{q('article').innerHTML='<strong>Ryan Bhathija</strong><br><br>I build hardware and software, from custom keyboards to tools for student life.<br><br>Swipe, scroll or use the arrow keys to browse. Select the front disc to open its repository.<br><br><a href="'+base+'">GitHub ↗</a>　 <a href="https://discarchive.art/">Inspired by DISC™ ↗</a>';modal.showModal()}
+onkeydown=e=>{if(!modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowLeft'?-1:1))}
+let last=0,start
+onwheel=e=>{let delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!modal.open&&!e.ctrlKey&&Math.abs(delta)>5&&Date.now()-last>550){show(index+Math.sign(delta));last=Date.now()}}
+let stage=q('main')
+stage.onpointerdown=e=>start=e.clientX
+stage.onpointerup=e=>{if(Math.abs(start-e.clientX)>35){show(index+Math.sign(start-e.clientX));stage.onclick=null;let stop=e=>e.stopPropagation();stage.addEventListener('click',stop,true);setTimeout(()=>stage.removeEventListener('click',stop,true),350)}}
+show(0)
+</script></html>
+
