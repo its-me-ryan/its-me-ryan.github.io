@@ -314,10 +314,10 @@ const mat=(color,roughness,metalness,opt={})=>new T.MeshStandardMaterial({color,
 const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x151515,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.14,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0x7c7e81,.055,.88,{envMapIntensity:1.32})
 const scuffs=texture(768,768,(a,w,h)=>{a.fillStyle='#eee';a.fillRect(0,0,w,h);for(let j=0;j<680;j++){a.strokeStyle='rgba(30,33,37,'+Math.random()*.56+')';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*36-18,y+Math.random()*30-15);a.stroke()}})
 const glass=new T.MeshPhysicalMaterial({color:0x65666c,transparent:true,opacity:.085,roughness:.16,roughnessMap:scuffs,metalness:.13,clearcoat:1,clearcoatRoughness:.13,side:T.DoubleSide,depthWrite:false})
-const reflection=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`
+const reflection=new T.ShaderMaterial({uniforms:{opened:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`
 varying vec3 ray,N; varying vec2 st;
 void main(){vec4 v=modelViewMatrix*vec4(position,1.);ray=v.xyz;N=normalMatrix*normal;st=uv;gl_Position=projectionMatrix*v;}`,
-fragmentShader:`varying vec3 ray,N;varying vec2 st;
+fragmentShader:`uniform float opened;varying vec3 ray,N;varying vec2 st;
 void main(){
 vec3 n=normalize(N),v=normalize(ray),r=reflect(v,n);
 float grazing=pow(1.-abs(dot(n,v)),3.);
@@ -327,7 +327,7 @@ float soft=1.-smoothstep(.01,.29,abs(u+.59));
 float top=1.-smoothstep(.025,.052,abs(r.y-.68));
 vec2 d=min(st,1.-st);
 float ridge=1.-smoothstep(.001,.003,abs(min(d.x,d.y)-.007));
-gl_FragColor=vec4(.97,.975,1.,.012+.32*grazing+.29*strip+.16*soft+.32*top+ridge*(.09+.32*soft));}`})
+gl_FragColor=vec4(.97,.975,1.,.012+.32*grazing+(1.-.92*opened)*(.29*strip+.16*soft+.32*top)+ridge*(.09+.32*soft));}`})
 const unit=new T.BoxGeometry(),circle=new T.CircleGeometry(1,128)
 function mesh(root,geo,m,x=0,y=0,z=0){let el=new T.Mesh(geo,m);el.position.set(x,y,z);root.add(el);return el}
 function box(root,m,x,y,z,w,h,d){let el=mesh(root,unit,m,x,y,z);el.scale.set(w,h,d);return el}
@@ -370,7 +370,7 @@ for(let [k,arr] of Object.entries({position:positions,normal:normals,uv}))tube.s
 tube.setIndex(indices);return tube}
 const rimBack=lip(2.268,1.984,.061,.012),rimLid=lip(2.075,1.963,.059,.011),rimFine=lip(2.049,1.936,.056,.0035)
 const baseGeo=rounded(2.236,1.943,.063,.063),coverGeo=rounded(2.064,1.955,.009,.058)
-const smoke=mat(0x242323,.19,.28,{transparent:true,opacity:.7,depthWrite:false,side:T.FrontSide})
+const smoke=mat(0x242323,.115,.42,{transparent:true,opacity:.7,depthWrite:false,side:T.FrontSide})
 const groups=cases.map((el,i)=>{
 let root=new T.Group(),hinge=new T.Group(),p=data[i];scene.add(root)
 let tray=mesh(root,baseGeo,smoke,0,0,-.035)
@@ -421,13 +421,13 @@ box(root,clear,sign*1.131,0,0,.02,1.91,.16)
 box(root,silver,sign*1.124,0,.061,.004,1.91,.006)
 box(root,clear,-1.035,sign*.933,.046,.19,.108,.092)
 for(let s of [-1,1]){
-let x=.089+s*.688,y=sign*.672
-ring(root,shadow,x,y,.008,.199,.015)
+let x=.089+s*.646,y=sign*.646
+ring(root,shadow,x,y,.008,.199,.027)
 ring(root,crystal,x,y,.012,.19,.009)
 ring(root,edge,x,y,.009,.161,.004);ring(root,glint,x,y,-.089,.185,.0025)
 ring(root,glint,x,y,-.089,.212,.0035)
-ring(root,glint,x,y,.021,.18,.004)
-ring(root,glint,x,y,.017,.211,.004)
+ring(root,silver,x,y,.027,.18,.005)
+ring(root,edge,x,y,.028,.215,.006)
 }}
 ring(root,charcoal,.087,0,.015,.939,.025);ring(root,edge,.087,0,.031,.926,.009)
 const label=new T.CanvasTexture(el.querySelector('canvas'));label.colorSpace=T.SRGBColorSpace;label.anisotropy=8
@@ -461,8 +461,8 @@ const sheen=texture(384,384,(a,w,h)=>{
 let g=a.createRadialGradient(w*.05,h*.04,0,w*.05,h*.04,w*.61)
 g.addColorStop(0,'#ffffff55');g.addColorStop(1,'#ffffff00')
 a.fillStyle=g;a.fillRect(0,0,w,h)
-for(let j=0;j<170;j++){a.strokeStyle='rgba(255,255,255,.11)';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*11-5,y+Math.random()*11-5);a.stroke()}})
-mesh(hinge,new T.PlaneGeometry(2.04,1.934),new T.MeshBasicMaterial({map:sheen,transparent:true,opacity:.48,side:T.DoubleSide,depthWrite:false}),1.04,0,.019)
+for(let j=0;j<430;j++){a.strokeStyle='rgba(255,255,255,.25)';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*11-5,y+Math.random()*11-5);a.stroke()}})
+mesh(hinge,new T.PlaneGeometry(2.04,1.934),new T.MeshBasicMaterial({map:sheen,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}),1.04,0,.019)
 
 for(let s of [-1,1]){
 box(root,glint,0,s*.986,-.087,2.2,.008,.005)
@@ -561,12 +561,13 @@ document.body.classList.toggle("returning",reentry>.17)
 if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*6)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
 let energy=1-f
-smoke.opacity=.89-.25*energy;smoke.color.copy(charcoal.color)
+smoke.opacity=.89-.25*energy;smoke.color.copy(charcoal.color).multiplyScalar(1-.66*o)
 crystal.opacity=.19+energy*.19
 edge.envMapIntensity=.69+energy*.86
 silver.envMapIntensity=.67+energy*.96
-ambient.intensity=1.44+energy*.94
+ambient.intensity=1.44+energy*.72
 key.intensity=1.38+energy*1.1
+reflection.uniforms.opened.value=o
 glass.opacity=.021+energy*.112
 glass.color.setRGB(.31,.302,.294)
 glint.opacity=.34+.55*energy
@@ -597,9 +598,9 @@ let left=Math.max(0,-k)
 
 
 let bend=Math.sin(PI*gather)
-let groupX=ratio*.45+.016*k+Math.max(0,.428-elapsed)*ratio*1.24
+let groupX=ratio*.437+.027*k+Math.max(0,.397-elapsed)*ratio*1.24
 x=mix(x,groupX,gather)+.038*bend+bend*(.042*left-.121)
-y=mix(y,-.31+.007*k,entry)-bend*.031*left*left+.055*bend-.065*bend*(1-gather)*left
+y=mix(y,-.364+.007*k,entry)-bend*.031*left*left-.026*bend-.065*bend*(1-gather)*left
 }
 let ang=mix(pose[4],0,shelved),rx=mix(pose[2],0,shelved),ry=mix(pose[3],PI/2+Math.tanh(k)*.082,shelved)
 let s=mix(pose[5]/.491,1.18+.158*Math.max(0,1-t),shelved)
@@ -614,10 +615,10 @@ rx=mix(rx,-.19,gather)
 ry=mix(ry,-.53,gather)-swing*Math.max(0,-k)*.093
 s*=1-.23*gather
 if(k<0&&!flat){
-const j=-k-1, mid=ease((elapsed-.441)/.232), blend=ease((elapsed-.648)/.377)
-const cx=mix(.428,.445-.129*(j+1),mid)+.048*j*(1-mid)
-const cy=mix(-.31,-.123+.031*j,mid)+Math.sin(mid*PI)*.04
-x=mix(ratio*cx+Math.max(0,.445-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
+const j=-k-1, mid=ease((elapsed-.434)/.257), blend=ease((elapsed-.652)/.289)
+const cx=mix(.378,.445-.132*(j+1),mid)+.048*j*(1-mid)
+const cy=mix(-.369,-.138+.031*j,mid)+Math.sin(mid*PI)*.04
+x=mix(ratio*cx+Math.max(0,.412-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
 y=mix(cy,pose[1],blend)
 ang=mix(mix(.38+.3*(3-j),-.34+.22*(3-j),mid),pose[4],blend)
 ry=mix(-.94-.055*j,pose[3],blend)
@@ -641,12 +642,12 @@ break
 turnY+=go*(spin-.011*o+Math.sin(scroll*PI)*.27)
 }
 
-root.position.set(mix(x*scale,o*width*.395-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
+root.position.set(mix(x*scale,o*width*.411-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
 root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.46),settleY))
 root.rotation.set(mix(rx,tilt+.018+Math.sin(scroll*PI)*.19,upright),turnY,mix(ang,0,upright),'ZXY')
 hinge.rotation.y=chosen?-o*2.95:0
-hinge.scale.x=1
-hinge.rotation.x=chosen?-.051*Math.sin(o*PI):0
+hinge.scale.x=1+.145*(chosen?o:0)
+hinge.rotation.x=chosen?-.02*o-.051*Math.sin(o*PI):0
 })
 if(!flat&&!detail){
 for(let tick of rail.children){
