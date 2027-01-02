@@ -55,7 +55,7 @@ footer button:disabled{opacity:.35;cursor:default}.detail .case{transition:trans
 .detail .case.open{left:67%;scale:.88}
 .detail .case.open:after{background:linear-gradient(120deg,#eee5,#aaa2),repeating-linear-gradient(45deg,#ffffff12 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 6px #2228,inset 0 0 0 8px #fff9,inset 0 0 48px #fff4}
 @media(max-aspect-ratio:6/5){.detail .case.open{left:51%;scale:.465}}
-@media(min-width:761px){.gpu.shelved #rail{top:50%;left:93%;height:70vh;width:80px;transform:translate(-50%,-50%);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}.gpu.shelved #tag{top:25%;left:60%}.gpu.shelved #rail button{bottom:45%;background:none;border:none;border-right:1px solid #8888;padding:0 12px 0 0}.gpu.shelved #rail button:after{left:auto;right:0;height:1px;width:11px;bottom:50%}}
+@media(min-width:761px){.gpu.shelved #rail{top:50%;left:93%;height:70vh;width:80px;transform:translate(-50%,-50%);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}.gpu.shelved #tag{top:23%;left:61%}.gpu.shelved #rail button{bottom:50%;background:none;border:none;border-right:1px solid #8888;padding:0 12px 0 0}.gpu.shelved #rail button:after{left:auto;right:0;height:1px;width:11px;bottom:50%}}
 @media(max-width:760px){#tag:after{font-size:9px}}
 
 .gpu:not(.shelved) #rail{z-index:0;bottom:15%}.gpu:not(.shelved) main{z-index:1;pointer-events:none}.gpu:not(.shelved) #webgl{pointer-events:auto}
@@ -187,6 +187,9 @@ body.gpu.detail #deck[aria-hidden=true] button{pointer-events:none}
 #story .note[open] summary b{font-weight:600}
 #story .note summary{outline-offset:-2px}
 @media(max-width:700px){#story .figures small{visibility:visible}}
+body.gpu.shelf-rise footer h1{animation:develop .34s .236s both}
+body.gpu.shelf-rise footer small{display:block;animation:credits .49s .333s both}
+@media(min-width:761px){body.gpu.shelved #rail{left:92%;top:50.4%}body.gpu.shelved #rail .on:before{left:-18px;top:50%;transform:translateY(-50%)}}
 
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:absolute;inset:0;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;touch-action:none}
 .gpu .case{display:none}
@@ -221,7 +224,7 @@ const data=[
 ['LiDAR RC Car','','Robotics','A radio-controlled car that measures distances with LiDAR.','#522829','#ffab79','The car needs to sense its surroundings from the same moving chassis that carries the drive system.','A Raspberry Pi 4 pairs with LiDAR. Each measurement gives a distance along a direction, building up a scan of nearby objects.','Raspberry Pi 4 · LiDAR','a moving point of view'],
 ['A4 CoreXY Pen Plotter','','Robotics','A drawing machine designed for an A4 sheet and a parts budget below ₹3,000.','#183d52','#70d4d9','The design aims to cover a full sheet while keeping the moving carriage light and the parts affordable.','Two stationary motors drive a shared belt system. Combining their movements steers the pen along both axes. The design calls for 3D-printed parts.','CoreXY · Motion control','ink in two axes'],
 ['Lenovo E-Reader','','Device Mods','An older Lenovo tablet repurposed as an offline reading device.','#564934','#ead4aa','I wanted a quiet place to read books and comics without relying on a connection.','I restored a Lenovo Tab X304L, simplified its launcher and installed KOReader. I rebuilt the library and converted the comic archives for the tablet.','Android · KOReader · ADB','a second chapter'],
-['ACT Android TV','','Device Mods','A simpler home screen for the ACT4K1007 TV box.','#332644','#eab8eb','The interface had to work from the couch with a remote while keeping casting and streaming available.','I configured FLauncher and tested remote navigation, casting and storage on the existing box.','Android TV · FLauncher · ADB','remote control']
+['Pocket','pocket','Software','An offline budget for Android that shows how much you can spend today.','#113934','#92ebbe','A monthly balance makes it easy to miss how much is available today. I wanted a daily number that adjusts when plans change.','I split the monthly budget into six pots and divided the remaining spending money by the days left. Pocket works without an account or Internet permission.','Android 9+ · WebView · UPI','today’s spending money']
 ]
 const q=s=>document.querySelector(s),base='https://github.com/its-me-ryan/',modal=q('dialog'),num=i=>String(i+1).padStart(2,'0')
 let index=0,flat=false,detail=false,yaw=0
@@ -319,7 +322,7 @@ const [state,phase,detailText,end,result]=[
 ['Competition build','Reading a scan','One measurement gives the distance along a beam. Pairing each return with its bearing places obstacles to the left or right of the car.','Competition','The car placed first in competition. The Raspberry Pi 4 rides on the chassis so the computer and sensor move together.'],
 ['Pre-build','Belt motion','With one belt orientation, the two motor commands follow X + Y and X − Y. On a diagonal where X equals Y, one motor stays still.','Before fabrication','The next checks are pen travel at the corners of the sheet and whether the complete parts list fits the ₹3,000 budget.'],
 ['In use','Recovery','I first restored normal Android startup on the X304L. Once it booted reliably, I stripped the home screen down to the reading essentials.','Offline library','I rebuilt the library and converted comic archives for KOReader. With the books on the tablet, Wi-Fi can stay off while I read.'],
-['In use','Remote control','I arranged the apps in FLauncher around directional input. Every shortcut needs to be reachable with the arrow keys and the select button.','Restart check','After restarting the box I checked both keyboard and remote navigation, then verified that I could still cast to the TV.']
+['Released · 3.0.0','Six pots','Set a monthly budget in rupees and divide it across six pots. The first pot sets the daily allowance. Logging a payment updates the balance.','UPI review','Optional UPI suggestions let you review payments before adding them. You can also enter expenses by hand and export a backup.']
 ][index]
 story.innerHTML=`<div class="record"><b>${name}</b><small>RB–0${num(index)} · ${tools} · ${state}</small></div>
 <div class="spec"><strong>${desc}</strong><div><small>Tools</small>${tech}<br>${path?'<a href="'+base+path+'">Repository ↗</a>':''}${index===0?'<a href="https://semstr.vercel.app/">Open Semstr ↗</a>':''}</div><canvas width="600" height="600"></canvas></div>
@@ -470,7 +473,7 @@ float sector=pow(abs(cos(a)),25.);
 vec3 prism=.5+.5*cos(vec3(0.,2.09,4.18)+a*7.+length(p)*2.7+2.95);
 float edge=pow(1.-abs(dot(v,normalize(n))),2.);
 float glint=pow(max(0.,dot(r,normalize(vec3(.95,.05,.28)))),58.);
-vec3 c=vec3(.155,.161,.175)+vec3(p.y*.064-p.x*.022)+edge*1.36+mix(prism,vec3(.59),.36)*sector*.205+glint*.055;
+vec3 c=vec3(.155,.161,.175)+vec3(p.y*.064-p.x*.022)+edge*.50+mix(prism,vec3(.59),.23)*sector*.47+glint*.055;
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`}),.087,0,-.095).scale.setScalar(.91)
@@ -677,7 +680,7 @@ el.scale.setScalar(w/size*depth)
 el.rotation.set(mix(rx,dest[2],settle),mix(ry,dest[3],settle),mix(roll,dest[4],settle),'ZXY')
 }
 }
-let hoverId=null
+let shelfStart=-Infinity,hoverId=null
 const lifts=groups.map(()=>0)
 stage.addEventListener('pointerleave',()=>{hoverId=null;wake()})
 function render(now){
@@ -687,7 +690,7 @@ let pending=false
 function follow(a,b,s){if(reduce.matches||Math.abs(b-a)<.00045)return b;pending=true;return mix(a,b,1-Math.exp(-dt*s))}
 function progress(a,b,d){if(reduce.matches||a===b)return b;pending=true;return a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt/d)}
 if(previousDetail!==detail){
-if(!detail){document.body.classList.remove("moving");position=target=index;returnStart=now;if(!flat){reentry=1;pitch=focus=cover=spin=tilt=0}}
+if(!detail){document.body.classList.remove("moving");position=target=index;returnStart=now;if(flat){shelfStart=now}else reentry=1;pitch=focus=cover=spin=tilt=0}
 else reentry=0
 previousDetail=detail
 }
@@ -696,17 +699,24 @@ reentry=reduce.matches?0:clamp(1-(now-returnStart)/1222)
 pending=true
 }
 
-position=follow(position,target,pressed?22:detail?13:6.1)
+const elapsed=(now-shelfStart)/1000
+const rise=flat&&!detail&&!reduce.matches&&elapsed<1.65
+if(rise)pending=true
+document.body.classList.toggle('shelf-rise',rise)
+position=follow(position,target,pressed?22:detail?13:flat?7.4:6.1)
 
 
 shelved=progress(shelved,flat?1:0,.86)
-if(detail||!flat||cover<.48)focus=progress(focus,detail?1:0,flat?.94:1.27)
+if(detail||!flat||cover<.48)focus=progress(focus,detail?1:0,flat?1.12:1.27)
 cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,flat&&!detail?.49:.78)
 spin=follow(spin,yaw*rad,pressed?29:9);tilt=follow(tilt,pitch,17);shine=follow(shine,overX,6)
 let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,3.1),small=ratio<.92
 if(document.body.classList.contains("returning")!==(reentry>.123))document.body.classList.toggle("returning",reentry>.123)
-if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*8)}
+if(rise){tag.style.opacity=ease((elapsed-.52)/.4);rail.style.opacity=ease(elapsed/.28)}
+else if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*8)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
+const sec=focus*1.12
+if(flat)f=ease((sec-.42)/.5)
 let energy=1-f
 smoke.opacity=.91-.36*energy;smoke.color.copy(charcoal.color).multiplyScalar(1-.66*o)
 crystal.opacity=.105+energy*.095
@@ -729,6 +739,7 @@ const returning=reentry>0&&!flat&&!detail
 if(returning)groups.forEach(g=>g.root.visible=false)
 else groups.forEach(({root,hinge,disc},i)=>{
 let k=i-position,t=Math.abs(k),chosen=i===index,go=chosen?f:0,ds=i<index?-1:1,split=chosen?0:ease((apart-.018*Math.min(t,3))/(ds<0?.51:.635))
+if(flat&&!chosen)split=Math.min(1,Math.pow(Math.max(0,sec-.007*Math.max(0,t-1))/.288,2.88))
 root.visible=split<.995&&t<7.9
 if(!root.visible)return
 // Adjacent case centres occupy disjoint depth intervals even at fractional scroll positions.
@@ -738,15 +749,36 @@ let proximity=Math.exp(-2.6*k*k)
 let depth=Math.pow(1.52,k*(1-shelfBlend)),z=camera.position.z*(1-depth),scale=depth
 // Interpolate the projected case centres and rotations independently of depth.
 const pose=wavePose(k)
-let x=mix(pose[0]*size/.491,(.168*k+.012*Math.tanh(k))*Math.min(1,ratio/.85),shelfBlend)
+let x=mix(pose[0]*size/.491,(.161*k+.017*Math.tanh(k))*Math.min(1,ratio/.85),shelfBlend)
 let y=mix(pose[1],.014*lift+.033*Math.sin(PI*shelfBlend),shelfBlend)
-x+=ds*split*(ratio+.16);y-=ds*split*(ds<0?.48:.87)
-let ang=mix(pose[4],0,shelfBlend),rx=mix(pose[2],0,shelfBlend),ry=mix(pose[3],PI/2+Math.tanh(k)*.105+.024*lift+.054*Math.tanh(target-position),shelfBlend)
-let s=mix(pose[5]/.491,1.115+.126*proximity+.055*lift,shelfBlend)
+x+=ds*split*(ratio+.16);if(!flat)y-=ds*split*(ds<0?.48:.87)
+let ang=mix(pose[4],0,shelfBlend),rx=mix(pose[2],0,shelfBlend),ry=mix(pose[3],PI/2+Math.tanh(k)*.128+.024*lift+.054*Math.tanh(target-position),shelfBlend)
+let s=mix(pose[5]/.491,1.086+.148*proximity+.051*lift,shelfBlend)
+if(rise){
+ // Lower the outer cases along the same curve, delayed by distance from centre.
+ const u=elapsed+.023
+ const fall=Math.exp(-3.72*u)
+ const tuck=Math.exp(-Math.pow((u-.34)/.323,2))
+ const end=1-ease((u-1.12)/.45)
+ const arc=(.753*fall+.025*Math.exp(-Math.pow((u-.31)/.22,2)))*end
+ const delay=(.009*t+.022*t*t)*Math.exp(-Math.pow((u-.18)/.37,2))
+ const shrink=(.337*tuck+.072*fall)*end
+ const height=s*size*.435
+ y-=arc+delay-height*shrink*1.28-.026*(1-proximity)*Math.exp(-Math.pow((u-.57)/.275,2))-.009*ease((u-.35)/.3)*end
+ x=x*(1-.113*tuck)+.014*fall
+ s*=1-shrink+.023*(1-proximity)*tuck
+ ry-=(.07+.036*k)*fall-.064*Math.tanh(k)*tuck
+
+}
 let width=mix(inspect,openSize,1-Math.pow(1-o,1.65))
 let sway=Math.sin(go*PI)
 let upright=chosen?ease((focus-.367)/.281):0
 let settleY=chosen?ease((focus-.352)/.353):0
+if(flat&&chosen){
+ upright=ease((sec-.4)/.34)
+ settleY=ease((sec-.40)/.23)
+ y-=.025*ease((sec-.38)/.25)
+}
 let turnY=ry
 if(chosen&&focus>0){
 let a=Math.min(1.27,focus*1.27+(.049-.018*Math.exp(-Math.pow((focus-.57)/.099,2)))*Math.sin(PI*focus))
@@ -760,11 +792,14 @@ let m0=j<2?0:(w-pv)/(end-pt),m1=j===0||j===turns.length-2?0:(nv-v)/(nt-start)
 turnY=mix(v,w,u*u*(3-2*u))+(end-start)*u*(1-u)*(m0*(1-u)-m1*u)
 break
 }
-if(flat)turnY=mix(ry,.067,ease((focus-.17)/.76))-.12*Math.sin(PI*go)
+if(flat){
+ const u=clamp((sec-.602)/.522)
+ turnY=mix(ry,.067,1-Math.pow(1-u,3.48))
+}
 turnY+=go*(spin-.011*o+Math.sin(scroll*PI)*.024)
 }
 
-root.position.set(mix(x*scale,(1-Math.pow(1-o,1.62))*width*.411-.051*sway-.04*Math.exp(-Math.pow((focus-.583)/.06,2)),go)*full,mix(y*scale,(small?.044:0)-.021*Math.exp(-Math.pow((focus-.69)/.15,2))+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
+root.position.set(mix(x*scale,(1-Math.pow(1-o,1.62))*width*.411-(flat?.012*sway:.051*sway+.04*Math.exp(-Math.pow((focus-.583)/.06,2))),go)*full,mix(y*scale,(small?.044:0)-(flat?.025*(1-ease((sec-.62)/.16)):.021*Math.exp(-Math.pow((focus-.69)/.15,2)))+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
 root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.46),settleY))
 root.rotation.set(mix(rx,tilt+.018+Math.sin(scroll*PI)*.015,upright),turnY,mix(ang,0,upright),'ZXY')
 let swingOpen=1-Math.pow(1-cover,4.37)
@@ -778,10 +813,12 @@ hinge.position.y=chosen?-.003*o:0
 if(!detail&&reentry<.125){
 for(let tick of rail.children){
 let k=Number(tick.dataset.n??tick.textContent)-position-(tick.disabled?0:1)
-tick.style.transition='none';tick.style.transform=flat&&W>760?'translate(-50%,'+(k*46)+'px)':'translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'}}
+tick.style.transition='none';tick.style.transform=flat&&W>760?'translate(calc(-50% - '+(1.08*k*k)+'px),'+(k*56)+'px) rotate('+(k*2.8)+'deg)':'translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'}}
 returnWave(returning?Math.max(.001,(1-reentry)*1222-32):0,full,size)
 const fadeTail=returning&&reentry>.10&&reentry<.91
-if(fadeTail||screen.style.maskImage){
+if(flat&&!detail&&W>760){
+ screen.style.maskImage='linear-gradient(90deg,#0005,black 13%,black 87%,#0005)'
+}else if(fadeTail||screen.style.maskImage){
   const fade=fadeTail?ease((.91-reentry)/.17)*ease((reentry-.10)/.15):0
   screen.style.maskImage=fade?'linear-gradient(black 85%,rgba(0,0,0,'+(1-fade*.93)+') 100%)':''
 }
@@ -812,7 +849,7 @@ navigate(target+impulse);snapTo()}
 window.addEventListener('scroll',wake,{passive:true});window.addEventListener('resize',resize)
 document.addEventListener('click',wake);window.addEventListener('keydown',wake)
 const originalShow=show
-show=n=>{clearTimeout(settle);hoverId=null;if(flat)reentry=0;originalShow(n);target=index;document.body.classList.toggle("shelved",flat);if(!detail){pitch=0;yaw=0};wake()}
+show=n=>{clearTimeout(settle);hoverId=null;shelfStart=-Infinity;if(flat)reentry=0;originalShow(n);target=index;document.body.classList.toggle("shelved",flat);if(!detail){pitch=0;yaw=0};wake()}
 screen.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.remove('gpu')})
 screen.addEventListener('webglcontextrestored',()=>{document.body.classList.add('gpu');wake()})
 stage.append(screen);document.body.classList.add('gpu');resize()
