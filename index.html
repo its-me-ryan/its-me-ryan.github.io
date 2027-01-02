@@ -127,6 +127,62 @@ body.gpu.detail #deck{height:100dvh}body.gpu.detail #deck div{animation-delay:1.
 body.gpu.returning footer div{animation:ink .56s .25s backwards}
 body.gpu.detail #deck{position:relative}
 body.gpu.detail #deck:after{content:"";position:absolute;bottom:0;width:67%;height:26px;background:radial-gradient(circle,#8889 .7px,transparent 1px) 0 0/4px 4px;mask:linear-gradient(90deg,black 43%,transparent 50%,black 57%);opacity:.65}
+body.detail #deck{opacity:1;transform:translateY(calc(min(57vh,var(--pos,0px))))}
+body.gpu.detail #deck div,body.gpu.detail #more{filter:opacity(var(--appear,1))}
+body.gpu.detail #deck:after{bottom:35vh;filter:opacity(var(--intro,0));opacity:.7;animation:reveal .3s 1.35s backwards}
+body.gpu.detail #deck{transform:none}
+body.detail #viewer #story{background:transparent;pointer-events:none}
+#story .record{opacity:var(--intro);transition:opacity .2s;padding-bottom:6.6vh}
+body.detail #story .spec{grid-template-columns:1fr 18% 17%;opacity:var(--intro);transition:opacity .36s;padding:2vh 0 0;height:39vh;pointer-events:auto}
+#story .spec strong{font-size:clamp(15px,1.8vw,36px);max-width:17em}
+#story .spec>div{font:11px monospace}
+#story .spec a{margin:8px 0;font-size:12px;display:block}
+#story .figures{font-size:5.4vw;letter-spacing:-.07em;display:grid;grid-template-columns:34% 1fr;height:36.4vh}
+.prints{margin-left:33.6%;display:grid;grid-template-columns:36% 1fr;gap:1vw;height:72.5vh}
+.prints figure{margin:0;min-width:0}
+#story .prints canvas{mask:none;border:none;border-radius:0;height:40.6vh;object-fit:cover;clip-path:inset(48% 49%);filter:brightness(3) grayscale(1);transition:clip-path .75s cubic-bezier(.76,0,.2,1),filter .85s}
+#story .lit canvas{clip-path:inset(0);filter:none}
+#story .prints figure+figure canvas{transition-delay:.09s}
+figcaption,.guide{font:10px monospace;color:var(--fg);padding-top:6px}
+.notes,#another{pointer-events:auto}
+.guide{display:flex;justify-content:space-between;opacity:.6;padding:0 0 10px}
+.note{border-top:1px solid #8886;opacity:.28;transition:opacity .25s;position:relative}
+.note summary{cursor:pointer;display:grid;grid-template-columns:5% 1fr 16% 6%;align-items:center;min-height:10.5vh;list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note summary b{font-size:clamp(24px,4.65vw,76px);letter-spacing:-.065em;line-height:1;transition:transform .3s}
+.note summary small:last-child{text-align:right}
+#story .note small{font-size:10px}
+.notes:not(:hover) .active,.note:hover,.note[open],.note:focus-within{opacity:1}
+.note:hover summary b,.note[open] summary b{transform:translateX(1vw)}
+.note>div{display:grid;grid-template-columns:50% 1fr;padding:0 0 5vh 5%;animation:reveal .3s both}
+.note p{margin:0;font-size:clamp(16px,2vw,36px);letter-spacing:-.035em;line-height:1.15}
+.note:after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--fg);transition:width .42s}
+.note:hover:after,.note[open]:after{width:25%;left:calc(var(--i,0)*25%)}
+.note:nth-of-type(2){--i:1}.note:nth-of-type(3){--i:2}.note:nth-of-type(4){--i:3}
+#another{margin-top:17vh}
+@media(max-width:700px){body.detail #story .spec{grid-template-columns:1fr 25%;gap:8px;height:auto;min-height:40vh}.prints{margin-left:0}.note summary{grid-template-columns:9% 1fr 14%}.note summary small:nth-child(3){display:none}.note>div{display:block}.figures{margin-top:10vh}#story .figures{font-size:8vw;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#story .prints canvas{clip-path:none;filter:none;transition:none}}
+#story .note summary:hover{background:transparent}
+#story .note{border-color:#858585}
+#story .spec>div{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;text-align:right}
+#story .spec small{font-size:10px;text-align:left}
+#story .spec a{grid-column:1/-1;border-top:1px solid #8886;padding-top:5px;margin:2px 0}
+#story .spec br{display:none}
+body.gpu.detail #deck:after{height:30px;mask:none}
+body.gpu.detail #deck div{pointer-events:none}
+body.gpu.detail #deck #lid{pointer-events:auto}
+body.gpu.detail #deck[aria-hidden=true] button{pointer-events:none}
+@media(max-width:700px){#story .spec>div{display:block;text-align:left}#story .spec a{margin-right:10px}}
+#story .note:hover,#story .note:focus-within,#story .note[open]{background:none}
+#story .note p{max-width:none;width:auto;font-weight:600}
+#story .note>div{grid-template-columns:48% 1fr}
+#story .figures small{visibility:hidden}
+#story .prints canvas{transition-duration:.56s}
+#story .note summary b{font-weight:500;letter-spacing:-.06em}
+#story .note[open] summary{color:var(--fg)}
+#story .note[open] summary b{font-weight:600}
+#story .note summary{outline-offset:-2px}
+@media(max-width:700px){#story .figures small{visibility:visible}}
 
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:absolute;inset:0;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;touch-action:none}
 .gpu .case{display:none}
@@ -189,6 +245,7 @@ art(el.querySelector('canvas'),p,i);q('main').append(el);el.setAttribute('aria-l
 let tick=document.createElement('button');tick.textContent=num(i);tick.onclick=()=>show(i);rail.append(tick);return el})
 for(let n=-18;n<=25;n++)if(n<0||n>=8){
 let extra=document.createElement('button');extra.disabled=true;extra.setAttribute('aria-hidden','true');extra.dataset.n=n;rail.append(extra)}
+function horizon(){return innerHeight*.58}
 let glide=0,destination=0
 function stopGlide(){cancelAnimationFrame(glide);glide=0}
 addEventListener('touchstart',stopGlide,{passive:true})
@@ -198,12 +255,12 @@ if(!detail||e.ctrlKey||!e.cancelable||modal.open||matchMedia('(prefers-reduced-m
 e.preventDefault()
 if(!glide)destination=scrollY
 let delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
-destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,destination+Math.sign(delta)*Math.min(Math.abs(delta),innerHeight*.57)))
+destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,destination+Math.sign(delta)*Math.min(Math.abs(delta),innerHeight*(destination<innerHeight*.56?.57:1))))
 let last=performance.now()
 function animate(t){
 if(!detail){stopGlide();return}
 let diff=destination-scrollY
-let rate=1-Math.exp(-Math.max(1,t-last)/92);last=t
+let rate=1-Math.exp(-Math.max(1,t-last)/(destination<=horizon()?111:53));last=t
 if(Math.abs(diff)<6){scrollTo(0,destination);stopGlide();return}
 scrollTo(0,scrollY+Math.sign(diff)*Math.max(1,Math.abs(diff)*rate))
 glide=requestAnimationFrame(animate)
@@ -213,18 +270,19 @@ if(!glide)glide=requestAnimationFrame(animate)
 function scrub(){
 if(!detail)return
 let h=innerHeight,u=Math.min(1,scrollY/(h*.57))
-story.style.setProperty('--drift',(.32-.1*u)*h+'px')
-q('#deck').style.opacity=1-u
+story.style.setProperty('--drift',(Math.min(.57,scrollY/h)-.35)*h+'px')
+q('#deck').inert=u>.98;q('#deck').style.setProperty('--appear',1-u);q('#deck').style.translate='0 '+Math.min(.57*h,scrollY)+'px'
+story.style.setProperty('--intro',u);q('#deck').style.setProperty('--intro',u)
+story.style.setProperty('--lift',Math.max(0,scrollY-h*.57)+'px')
 let disc=story.querySelector('canvas')
 if(!disc)return
 disc.style.transform='rotate('+scrollY*.09+'deg)'
-let current=1
-story.querySelectorAll('section').forEach((el,j)=>{
+let gallery=story.querySelector('.prints')
+gallery.classList.toggle('lit',gallery.getBoundingClientRect().top<h*.86)
+story.querySelectorAll('.note').forEach(el=>{
 let y=el.getBoundingClientRect().top/h
-if(y<.58)current=j+1
-el.style.setProperty('--fade',Math.min(1,Math.max(.2,(.98-y)*3,(y<0?1:0))))
+el.classList.toggle('active',y<.46&&y>=.35)
 })
-story.querySelector('aside span').textContent='0'+current+' / 04'
 }
 addEventListener('scroll',scrub,{passive:true})
 addEventListener('resize',scrub)
@@ -261,8 +319,21 @@ const [state,phase,detailText,end,result]=[
 ][index]
 story.innerHTML=`<div class="record"><b>${name}</b><small>RB–0${num(index)} · ${tools} · ${state}</small></div>
 <div class="spec"><strong>${desc}</strong><div><small>Tools</small>${tech}<br>${path?'<a href="'+base+path+'">Repository ↗</a>':''}${index===0?'<a href="https://semstr.vercel.app/">Open Semstr ↗</a>':''}</div><canvas width="600" height="600"></canvas></div>
-<div class="tracks"><aside>Build timeline <span></span></aside><div>${[['Brief',problem],['Design',build],[phase,detailText],[end,result]].map(([h,t],j)=>`<section><h2>0${j+1}</h2><div><b>${h}</b><p>${t}</p></div></section>`).join('')}</div></div><button id=another>Next project → ${data[(index+1)%8][0]}</button>`
-story.querySelector('canvas').getContext('2d').drawImage(cases[index].querySelector('canvas'),0,0,600,600)
+<div class="figures"><div><small>Project</small>RB–0${num(index)}</div><div><small>Milestones</small>04</div></div>
+<div class="prints"><figure><canvas width=600 height=600></canvas><figcaption>Fig. 1　 ${name}</figcaption></figure><figure><canvas width=800 height=600></canvas><figcaption>Fig. 2　 ${tech}</figcaption></figure></div>
+<div class="notes"><div class="guide"><span>(Build timeline)</span>Select a stage to read its note</div>${[['Brief',problem],['Design',build],[phase,detailText],[end,result]].map(([h,t],j)=>`<details class="note"><summary><small>0${j+1}</small><b>${h}</b><small>${tools}</small><small>0${j+1} / 04</small></summary><div><small>Stage 0${j+1}</small><p>${t}</p></div></details>`).join('')}</div><button id=another>Next project → ${data[(index+1)%8][0]}</button>`
+let art=cases[index].querySelector('canvas')
+let [mini,print,plate]=story.querySelectorAll('canvas')
+mini.getContext('2d').drawImage(art,0,0,600,600)
+print.width=450;print.getContext('2d').drawImage(art,art.width*.08,art.height*.08,art.width*.64,art.height*.85,0,0,450,600)
+let ctx=plate.getContext('2d')
+ctx.fillStyle=data[index][4];ctx.fillRect(0,0,800,600)
+ctx.drawImage(art,art.width*.26,art.height*.09,art.width*.54,art.height*.405,0,0,800,600)
+ctx.fillStyle='#0008';ctx.fillRect(0,0,800,600);ctx.fillStyle='#fff'
+ctx.font='24px monospace';ctx.fillText('RB–0'+num(index)+'  /  '+tools.toUpperCase(),42,65)
+ctx.font='bold 56px Arial';ctx.fillText(name,42,496,710)
+ctx.font='28px monospace';ctx.fillText(tech,42,552,710)
+story.querySelectorAll('.note').forEach(item=>item.ontoggle=()=>{if(item.open)story.querySelectorAll('.note').forEach(d=>{if(d!==item)d.open=false})})
 }
 if(detail) q('#another').onclick=()=>enter((index+1)%8)
 wave.className=flat?'':'active';shelf.className=flat?'active':''}
@@ -314,10 +385,10 @@ const mat=(color,roughness,metalness,opt={})=>new T.MeshStandardMaterial({color,
 const silver=mat(0xe2e5e9,.14,.91,{envMapIntensity:1.65}),charcoal=mat(0x151515,.29,.43),clear=mat(0xdce3ee,.1,.35,{opacity:.14,transparent:true,depthWrite:false,side:T.DoubleSide}),edge=mat(0x7c7e81,.055,.88,{envMapIntensity:1.32})
 const scuffs=texture(768,768,(a,w,h)=>{a.fillStyle='#eee';a.fillRect(0,0,w,h);for(let j=0;j<680;j++){a.strokeStyle='rgba(30,33,37,'+Math.random()*.56+')';let x=Math.random()*w,y=Math.random()*h;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.random()*36-18,y+Math.random()*30-15);a.stroke()}})
 const glass=new T.MeshPhysicalMaterial({color:0x65666c,transparent:true,opacity:.085,roughness:.16,roughnessMap:scuffs,metalness:.13,clearcoat:1,clearcoatRoughness:.13,side:T.DoubleSide,depthWrite:false})
-const reflection=new T.ShaderMaterial({uniforms:{opened:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`
+const reflection=new T.ShaderMaterial({uniforms:{sweep:{value:0},opened:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`
 varying vec3 ray,N; varying vec2 st;
 void main(){vec4 v=modelViewMatrix*vec4(position,1.);ray=v.xyz;N=normalMatrix*normal;st=uv;gl_Position=projectionMatrix*v;}`,
-fragmentShader:`uniform float opened;varying vec3 ray,N;varying vec2 st;
+fragmentShader:`uniform float opened,sweep;varying vec3 ray,N;varying vec2 st;
 void main(){
 vec3 n=normalize(N),v=normalize(ray),r=reflect(v,n);
 float grazing=pow(1.-abs(dot(n,v)),3.);
@@ -327,7 +398,7 @@ float soft=1.-smoothstep(.01,.29,abs(u+.59));
 float top=1.-smoothstep(.025,.052,abs(r.y-.68));
 vec2 d=min(st,1.-st);
 float ridge=1.-smoothstep(.001,.003,abs(min(d.x,d.y)-.007));
-gl_FragColor=vec4(.97,.975,1.,.012+.32*grazing+(1.-.92*opened)*(.29*strip+.16*soft+.32*top)+ridge*(.09+.32*soft));}`})
+float softbox=exp(-3.4*pow(length((st-vec2(.08+.035*sweep,.97))*vec2(1.25,1.)),2.));gl_FragColor=vec4(.97,.975,1.,.28*softbox*sweep+.01+.32*grazing+(1.-.92*opened)*(.29*strip+.16*soft+.32*top)+ridge*(.09+.32*soft));}`})
 const unit=new T.BoxGeometry(),circle=new T.CircleGeometry(1,128)
 function mesh(root,geo,m,x=0,y=0,z=0){let el=new T.Mesh(geo,m);el.position.set(x,y,z);root.add(el);return el}
 function box(root,m,x,y,z,w,h,d){let el=mesh(root,unit,m,x,y,z);el.scale.set(w,h,d);return el}
@@ -341,7 +412,7 @@ shader.fragmentShader='varying vec3 localPoint;\n'+shader.fragmentShader.replace
 float d=dot(localPoint,vec3(1.,.83,.62));
 float band=.5+.5*sin(d*14.+sin(d*19.)+vViewShift);
 float facets=fract(sin(dot(floor(localPoint*123.),vec3(71.,31.,51.)))*413.21);
-diffuseColor.a*=.12+.51*band+.57*facets;`.replace('vViewShift','viewMatrix[0][0]'))
+diffuseColor.a*=.035+.53*band+.76*facets;`.replace('vViewShift','viewMatrix[0][0]'))
 }
 let rings=new Map()
 function ring(root,m,x,y,z,r,t){
@@ -454,6 +525,14 @@ ring(hinge,edge,-.041,s*.957,-.033,.031,.006).rotation.x=PI/2
 }
 mesh(hinge,new T.PlaneGeometry(2.04,1.93),reflection,1.041,0,.021)
 root.add(hinge);hinge.position.set(-.955,0,.099)
+for(let sign of [-1,1]){
+for(let j=0;j<12;j++){
+let y=sign*(.24+j*.053)
+box(hinge,crystal,2.076,y,-.036,.009,.032,.039)
+box(root,crystal,-.962,y,.058,.011,.04,.033)}
+box(hinge,edge,2.069,sign*.48,-.036,.007,.91,.008)
+box(root,clear,-1.124,sign*.467,.072,.013,.91,.009)
+}
 mesh(hinge,coverGeo,glass,1.041,0,0)
 for(let j=0;j<15;j++)box(root,clear,-1.113+j*.0104,0,.063,.0023,1.897,.006)
 
@@ -515,7 +594,7 @@ let r=screen.getBoundingClientRect()
 mouse.set((e.clientX-r.left)/W*2-1,1-(e.clientY-r.top)/H*2)
 ray.setFromCamera(mouse,camera)
 return ray.intersectObjects(groups.filter(g=>g.root.visible).map(g=>g.root),true)[0]?.object.userData.id}
-function wake(){if(!frame)frame=requestAnimationFrame(render)}
+function wake(){if(!frame){if(!old)old=performance.now();frame=requestAnimationFrame(render)}}
 const poses=[
 [-.89,.47,.28,-1.04,-.65,.54],
 [-.61,.28,.155,-1.01,-.49,.536],
@@ -538,7 +617,7 @@ return mix(a,b,u*u*(3-2*u))+.5*u*(1-u)*((b-p)*(1-u)-(r-a)*u)
 })}
 function render(now){
 frame=0
-let dt=old?Math.min(.18,(now-old)/1000):0;old=now
+let dt=old?Math.max(0,Math.min(.18,(now-old)/1000)):0;old=now
 let pending=false
 function follow(a,b,s){if(reduce.matches||Math.abs(b-a)<.00045)return b;pending=true;return mix(a,b,1-Math.exp(-dt*s))}
 function progress(a,b,d){if(reduce.matches||a===b)return b;pending=true;return a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt/d)}
@@ -554,30 +633,30 @@ position=follow(position,target,pressed?22:detail?13:6.1)
 
 shelved=follow(shelved,flat?1:0,8)
 focus=progress(focus,detail?1:0,1.27)
-cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,.555)
+cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,.78)
 spin=follow(spin,yaw*rad,pressed?29:9);tilt=follow(tilt,pitch,17);shine=follow(shine,overX,6)
-let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,2.65),small=ratio<.92
+let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,3.1),small=ratio<.92
 document.body.classList.toggle("returning",reentry>.17)
 if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*6)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
 let energy=1-f
-smoke.opacity=.89-.25*energy;smoke.color.copy(charcoal.color).multiplyScalar(1-.66*o)
-crystal.opacity=.19+energy*.19
+smoke.opacity=.91-.36*energy;smoke.color.copy(charcoal.color).multiplyScalar(1-.66*o)
+crystal.opacity=.15+energy*.155
 edge.envMapIntensity=.69+energy*.86
-silver.envMapIntensity=.67+energy*.96
-ambient.intensity=1.44+energy*.72
+silver.envMapIntensity=.67+energy*.96-.42*o
+ambient.intensity=1.48+energy*.52
 key.intensity=1.38+energy*1.1
-reflection.uniforms.opened.value=o
-glass.opacity=.021+energy*.112
+reflection.uniforms.opened.value=o;reflection.uniforms.sweep.value=Math.exp(-Math.pow((cover-.57)/.073,2))
+glass.opacity=.019+energy*.093
 glass.color.setRGB(.31,.302,.294)
-glint.opacity=.34+.55*energy
+glint.opacity=.34+.55*energy-.16*o
 charcoal.color.setRGB(.022+.046*energy,.021+.043*energy,.02+.04*energy)
 let size=Math.min(.491,ratio*.73),inspect=Math.min(.557,ratio*.83)
 let openSize=Math.min(.466,ratio*.456)
 camera.position.z=2.28/(size*2*Math.tan(13*rad))
 const full=2.28/size
 key.position.x=-4+shine*3
-let travel=detail?scrollY/H:0,scroll=ease(travel/.57)
+let travel=detail?scrollY/H:0,scroll=clamp(travel/.57)
 groups.forEach(({root,hinge,disc},i)=>{
 let k=i-position,t=Math.abs(k),chosen=i===index,go=chosen?f:0,ds=i<index?-1:1,split=chosen?0:ease((apart-.018*Math.min(t,3))/(ds<0?.51:.635))
 root.visible=split<.995&&t<7.9
@@ -600,11 +679,11 @@ let left=Math.max(0,-k)
 let bend=Math.sin(PI*gather)
 let groupX=ratio*.437+.027*k+Math.max(0,.397-elapsed)*ratio*1.24
 x=mix(x,groupX,gather)+.038*bend+bend*(.042*left-.121)
-y=mix(y,-.364+.007*k,entry)-bend*.031*left*left-.026*bend-.065*bend*(1-gather)*left
+y=mix(y,-.349+.007*k,entry)-bend*.031*left*left-.026*bend-.065*bend*(1-gather)*left
 }
 let ang=mix(pose[4],0,shelved),rx=mix(pose[2],0,shelved),ry=mix(pose[3],PI/2+Math.tanh(k)*.082,shelved)
 let s=mix(pose[5]/.491,1.18+.158*Math.max(0,1-t),shelved)
-let width=mix(inspect,openSize,o)
+let width=mix(inspect,openSize,1-Math.pow(1-o,1.65))
 let sway=Math.sin(go*PI)
 let upright=chosen?ease((focus-.367)/.281):0
 let settleY=chosen?ease((focus-.352)/.353):0
@@ -614,12 +693,15 @@ ang=mix(ang,1.91+.064*k,gather)+swing*.098*k-.27*swing
 rx=mix(rx,-.19,gather)
 ry=mix(ry,-.53,gather)-swing*Math.max(0,-k)*.093
 s*=1-.23*gather
+x+=.1*Math.sin(PI*gather)*Math.max(0,k)/3
 if(k<0&&!flat){
-const j=-k-1, mid=ease((elapsed-.434)/.257), blend=ease((elapsed-.652)/.289)
-const cx=mix(.378,.445-.132*(j+1),mid)+.048*j*(1-mid)
-const cy=mix(-.369,-.138+.031*j,mid)+Math.sin(mid*PI)*.04
-x=mix(ratio*cx+Math.max(0,.412-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
+const j=-k-1, mid=ease((elapsed-.338)/.388), blend=ease((elapsed-.647)/.265)
+const cx=mix(.378,.445-.132*(j+1),mid)+.037*j*(1-mid)+.025*Math.exp(-Math.pow((elapsed-.61)/.085,2))
+const cy=mix(-.347,-.097+.031*j,mid)+Math.sin(mid*PI)*(-.023)
+x=mix(ratio*cx+Math.max(0,.407-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
 y=mix(cy,pose[1],blend)
+x-=.073*Math.exp(-Math.pow((elapsed-.518)/.054,2))+.024*Math.exp(-Math.pow((elapsed-.704)/.045,2))
+y-=Math.max(0,.391-elapsed)*.5+.035*Math.exp(-Math.pow((elapsed-.613)/.069,2))
 ang=mix(mix(.38+.3*(3-j),-.34+.22*(3-j),mid),pose[4],blend)
 ry=mix(-.94-.055*j,pose[3],blend)
 rx=mix(-.41+.085*j,pose[2],blend)
@@ -628,7 +710,7 @@ s=mix(.79+.075*mid,pose[5]/.491,blend)
 }
 let turnY=ry
 if(chosen&&focus>0){
-let a=Math.min(1.27,focus*1.27+.049*Math.sin(PI*focus))
+let a=Math.min(1.27,focus*1.27+(.049-.018*Math.exp(-Math.pow((focus-.57)/.099,2)))*Math.sin(PI*focus))
 const turns=[[0,ry],[.415,ry],[.56,-.918],[.626,-1.07],[.712,-1.571],[.796,-2.44],[.867,-3.21],[.955,-4.32],[1.069,-5.603],[1.162,-6.068],[1.27,-2*PI+.067]]
 for(let j=0;j<turns.length-1;j++){
 let [start,v]=turns[j],[end,w]=turns[j+1]
@@ -639,15 +721,19 @@ let m0=j<2?0:(w-pv)/(end-pt),m1=j===0||j===turns.length-2?0:(nv-v)/(nt-start)
 turnY=mix(v,w,u*u*(3-2*u))+(end-start)*u*(1-u)*(m0*(1-u)-m1*u)
 break
 }
-turnY+=go*(spin-.011*o+Math.sin(scroll*PI)*.27)
+turnY+=go*(spin-.011*o+Math.sin(scroll*PI)*.024)
 }
 
-root.position.set(mix(x*scale,o*width*.411-.051*sway,go)*full,mix(y*scale,(small?.044:0)+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
+root.position.set(mix(x*scale,(1-Math.pow(1-o,1.62))*width*.411-.051*sway-.04*Math.exp(-Math.pow((focus-.583)/.06,2)),go)*full,mix(y*scale,(small?.044:0)-.021*Math.exp(-Math.pow((focus-.69)/.15,2))+scroll*(small?.145:.2)+Math.max(0,travel-.57),settleY)*full,mix(z,0,go))
 root.scale.setScalar(mix(s*scale,width/size*(1-scroll*.46),settleY))
-root.rotation.set(mix(rx,tilt+.018+Math.sin(scroll*PI)*.19,upright),turnY,mix(ang,0,upright),'ZXY')
-hinge.rotation.y=chosen?-o*2.95:0
-hinge.scale.x=1+.145*(chosen?o:0)
-hinge.rotation.x=chosen?-.02*o-.051*Math.sin(o*PI):0
+root.rotation.set(mix(rx,tilt+.018+Math.sin(scroll*PI)*.015,upright),turnY,mix(ang,0,upright),'ZXY')
+let swingOpen=1-Math.pow(1-cover,4.37)
+hinge.rotation.y=chosen?-swingOpen*2.95:0
+hinge.scale.x=1+(chosen?.125*o+.03*Math.sin(PI*o):0)
+hinge.rotation.order='ZXY'
+hinge.rotation.x=chosen?.144*o+.052*Math.sin(PI*o):0
+hinge.rotation.z=0
+hinge.position.y=chosen?-.003*o:0
 })
 if(!flat&&!detail){
 for(let tick of rail.children){
