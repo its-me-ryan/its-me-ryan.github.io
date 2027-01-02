@@ -124,7 +124,11 @@ body.gpu.detail #deck{height:100dvh}body.gpu.detail #deck div{animation-delay:1.
 #another{font-size:clamp(20px,3vw,55px);letter-spacing:-.05em;border-top:1px solid #8885;width:100%;padding:6vh 0}
 @media(max-width:700px){body.detail #viewer #story{padding-inline:5vw}.spec{grid-template-columns:1fr 28%;gap:20px;padding-top:18px}.spec strong{grid-column:1/-1}.tracks{display:block}.tracks aside{top:58px;background:var(--bg);z-index:2;padding:12px 0}.tracks span{display:inline;float:right;font:14px monospace;letter-spacing:0}#story .tracks section{font-size:26px;min-height:47vh}.record{max-width:90%}}
 @media(prefers-reduced-motion:reduce){#story section,#story canvas{transform:none!important;opacity:1!important}}
-body.gpu.returning footer div{animation:ink .56s .25s backwards}
+body.gpu.returning footer div{animation:none}
+body.gpu.returning footer h1{animation:develop .34s .236s both}
+body.gpu.returning footer small{display:block;animation:credits .49s .333s both}
+@keyframes develop{0%{opacity:0;filter:blur(10px) contrast(5)}40%{opacity:1;filter:blur(4px) contrast(7)}100%{opacity:1;filter:none}}
+@keyframes credits{0%{clip-path:inset(0 100% 0 0);filter:blur(3px)}100%{clip-path:inset(0);filter:none}}
 body.gpu.detail #deck{position:relative}
 body.gpu.detail #deck:after{content:"";position:absolute;bottom:0;width:67%;height:26px;background:radial-gradient(circle,#8889 .7px,transparent 1px) 0 0/4px 4px;mask:linear-gradient(90deg,black 43%,transparent 50%,black 57%);opacity:.65}
 body.detail #deck{opacity:1;transform:translateY(calc(min(57vh,var(--pos,0px))))}
@@ -593,6 +597,11 @@ function pick(e){
 let r=screen.getBoundingClientRect()
 mouse.set((e.clientX-r.left)/W*2-1,1-(e.clientY-r.top)/H*2)
 ray.setFromCamera(mouse,camera)
+if(reentry&&!flat){
+let hit=ray.intersectObjects(ribbon.filter(g=>g.visible),true)[0]?.object
+while(hit&&hit.userData.project===undefined)hit=hit.parent
+return hit?.userData.project
+}
 return ray.intersectObjects(groups.filter(g=>g.root.visible).map(g=>g.root),true)[0]?.object.userData.id}
 function wake(){if(!frame){if(!old)old=performance.now();frame=requestAnimationFrame(render)}}
 const poses=[
@@ -615,6 +624,177 @@ return poses[j].map((a,i)=>{
 let b=poses[j+1][i],p=j?poses[j-1][i]:a,r=j<11?poses[j+2][i]:b
 return mix(a,b,u*u*(3-2*u))+.5*u*(1-u)*((b-p)*(1-u)-(r-a)*u)
 })}
+// Projected centre, tilt, yaw, roll and width sampled along the return arc.
+// Coordinate system is the 800 x 600 comparison viewport; depth stays independent.
+const arc=[
+[0,1090,748,-.28,-.76,2.66,184],
+[155,911,613,-.33,-.8,2.3,189],
+[245,861,553,-.35,-.8,2.06,193],
+[335,800,507,-.39,-.81,1.78,199],
+[385,766,483,-.42,-.8,1.61,201],
+[457,704,451,-.45,-.78,1.29,209],
+[537,627,414,-.49,-.77,.95,219],
+[594,561,374,-.52,-.76,.66,225],
+[623,542,354,-.54,-.75,.56,231],
+[668,513,327,-.57,-.75,.39,243],
+[720,482,314,-.57,-.74,.29,252],
+[768,463,307,-.58,-.76,.25,259],
+[815,439,302,-.59,-.78,.19,267],
+[888,427,291,-.58,-.79,.14,279],
+[990,414,278,-.58,-.82,.09,290]]
+const crest=[
+[0,1000,920,.33,-1.04,1.7,168],
+[300,842,753,.27,-1.05,1.39,182],
+[400,758,638,.15,-1.04,.93,194],
+[457,699,571,.05,-1.03,.65,201],
+[510,627,511,-.09,-1.02,.26,213],
+[537,588,441,-.23,-1.03,.04,217],
+[565,546,405,-.34,-1.02,-.17,220],
+[594,520,379,-.44,-1.01,-.29,226],
+[623,505,366,-.48,-.98,-.28,234],
+[668,475,323,-.49,-.97,-.17,247],
+[720,440,302,-.5,-.94,-.09,261],
+[768,401,287,-.48,-.94,-.06,276],
+[815,363,274,-.43,-.94,-.05,288],
+[888,338,265,-.38,-.95,-.12,297],
+[990,314,253,-.32,-.99,-.17,301]]
+const front=[
+[0,1000,1000,.5,-.95,1.8,160],
+[385,770,759,.42,-.97,1.2,177],
+[457,681,673,.32,-.96,.89,183],
+[508,608,584,.23,-.94,.54,192],
+[537,560,520,.1,-.95,.34,200],
+[565,524,459,-.08,-.99,.08,204],
+[594,492,415,-.23,-1.03,-.16,211],
+[623,461,390,-.36,-1.04,-.1,221],
+[668,418,336,-.36,-1.03,-.04,240],
+[694,389,323,-.34,-1.04,-.025,255],
+[720,360,303,-.3,-1.05,-.06,268],
+[768,321,282,-.25,-1.04,-.18,279],
+[815,275,259,-.18,-1.05,-.24,291],
+[888,231,229,-.1,-1.05,-.32,303],
+[990,197,210,-.06,-1.05,-.38,313]]
+function along(track,time){
+let i=0
+while(i<track.length-2&&track[i+1][0]<time)i++
+let a=track[i],b=track[i+1],prev=track[Math.max(0,i-1)],next=track[Math.min(track.length-1,i+2)]
+let span=b[0]-a[0],u=clamp((time-a[0])/span)
+return a.slice(1).map((value,j)=>{
+let n=j+1
+return mix(value,b[n],u*u*(3-2*u))+span*u*(1-u)*((1-u)*(b[n]-prev[n])/(b[0]-prev[0])-u*(next[n]-value)/(next[0]-a[0]))})
+}
+// Each column follows one physical cover through the moving fold.
+const foldSamples=[
+[450,[722,746,781,810,850,890],[714,782,844,907,963,1010]],
+[540,[572,596,620,650,688,724],[563,623,688,748,825,895]],
+[594,[497,521,548,576,606,636],[487,555,643,712,795,859]],
+[623,[464,481,500,525,553,589],[437,503,576,669,754,831]],
+[668,[379,383,393,407,428,457],[370,425,503,594,686,770]],
+[694,[339,329,331,344,359,376],[337,372,446,549,643,736]],
+[720,[305,269,264,266,276,300],[310,355,431,527,627,722]],
+[743,[278,227,225,219,234,245],[284,311,366,427,530,637]],
+[768,[251,192,171,160,164,175],[265,266,300,351,429,518]],
+[793,[219,164,133,119,112,102],[245,228,222,235,302,389]],
+[815,[197,136,103,78,64,50],[232,211,192,177,193,242]],
+[842,[178,100,72,41,20,-19],[219,196,180,162,148,135]],
+[889,[135,45,-22,-71,-103,-154],[196,157,110,76,42,14]],
+[990,[61,-64,-163,-233,-318,-422],[157,86,20,-25,-55,-132]]]
+const folds=Array.from({length:6},(_,n)=>foldSamples.map(([ms,x,y])=>{
+const foldAt=[653,694,726,756,778,799][n],r=(ms-foldAt)/74
+const flipped=ease(.5+r*.5),edge=Math.exp(-r*r)
+return [ms,x[n],y[n],mix(-.18,.11,flipped)+.21*edge,-1.06-.24*edge,mix(.09,-.52,flipped)+.32*edge,201+116*ease((ms-514)/412)-n*5]
+}))
+function arrival(k,ms){
+if(k>=0){
+let p=along(arc,ms-k*57)
+if(k>0){
+let w=ease((ms-355)/430)
+let rest=wavePose(k)
+let targetX=[0,548,611,668,720,773,820,876][k]
+let targetY=[0,352,388,418,429,448,459,467][k]
+let terminal=[targetX,targetY,rest[2],rest[3],rest[4],600*rest[5]*.94]
+p=p.map((v,i)=>mix(v,terminal[i],w))
+}
+return p
+}
+if(k===-1)return along(crest,ms)
+let j=-k-2
+let p=along(front,ms)
+p[0]-=17*Math.exp(-Math.pow((ms-607)/58,2))
+if(!j)return p
+const curve=folds[j-1]
+const advance=ease((ms-568)/116)*(1-ease((ms-771)/119))
+const q=along(curve,ms+(13+10*ease((ms-694)/59))*advance)
+q[0]-=(9+17*ease((ms-713)/50))*advance
+q[1]-=15*advance*ease((ms-722)/46)
+q[3]+=.085*advance
+q[5]+=6*advance
+const join=ease((ms-456)/93)
+p[0]=mix(p[0]+35*j,q[0],join)
+p[1]=mix(p[1]+72*j,q[1],join)
+p[2]=mix(p[2],q[2],join)
+p[3]=mix(p[3],q[3],join)
+p[4]=mix(p[4],q[4],join)
+p[5]=mix(p[5],q[5],join)
+return p
+}
+// Reuse the eight covers on the outer turns while the ribbon unfolds.
+const ribbon=Array.from({length:16},(_,i)=>{
+let root=groups[i%8].root.clone()
+scene.add(root);root.visible=false
+return root
+})
+function returnWave(ms,full,size){
+const settle=ease((ms-770)/420)
+const xFit=Math.min(1,ratio/1.333),yFit=size/.491
+for(let a=0;a<16;a++){
+let k=a-8,i=index+k,extra=i<0||i>=8,el=ribbon[(a+index)%16]
+if(ms===0){el.visible=false;continue}
+let [x,y,rx,ry,roll,width]=arrival(k,ms)
+let fullness=Math.exp(-Math.pow((ms-639)/135,2))
+if(k>=1){
+x-=fullness*18
+y-=fullness*7
+width*=1+.055*fullness
+roll+=fullness*.14
+}
+if(k===0)y-=33*(1-ease((ms-232)/121))
+if(k===-1)x-=18*Math.exp(-Math.pow((ms-502)/42,2))
+if(k>=0)y+=11*Math.exp(-Math.pow((ms-590)/84,2))
+if(k<=-2&&k>=-4)x-=10*Math.exp(-Math.pow((ms-686)/49,2))
+if(k===0){
+let upright=1-ease((ms-435)/172)
+roll-=1.22*upright
+ry-=.14*upright
+rx+=.23*upright
+y+=26*upright
+x-=7*upright
+}
+if(k===-1){
+let tip=Math.exp(-Math.pow((ms-507)/59,2))
+y-=34*tip
+roll-=.56*tip
+}
+let rise=ease((ms-395)/145)
+if(k>=-1){
+y+=-40*(1-rise)+28*rise*(1-ease((ms-704)/95))
+x-=12*(1-rise)
+}
+if(k>=0)ry-=.09*(1-ease((ms-674)/205))
+let dest=wavePose(k),off=extra?Math.sign(k)*(ratio+.38):dest[0]*yFit
+let finish=extra?ease((ms-811)/370):settle
+let dx=mix((x-400)/600*xFit,off,finish)
+let dy=mix((300-y)/600*yFit,dest[1],finish)
+let w=mix(width/600*yFit,dest[5]*yFit,settle)
+let depth=Math.pow(1.52,k)
+el.userData.project=(i+16)%8
+el.visible=Math.abs(dx)<ratio/2+w*.87&&Math.abs(dy)<.5+w*.87
+if(!el.visible)continue
+el.position.set(dx*full*depth,dy*full*depth,camera.position.z*(1-depth))
+el.scale.setScalar(w/size*depth)
+el.rotation.set(mix(rx,dest[2],settle),mix(ry,dest[3],settle),mix(roll,dest[4],settle),'ZXY')
+}
+}
 function render(now){
 frame=0
 let dt=old?Math.max(0,Math.min(.18,(now-old)/1000)):0;old=now
@@ -622,11 +802,11 @@ let pending=false
 function follow(a,b,s){if(reduce.matches||Math.abs(b-a)<.00045)return b;pending=true;return mix(a,b,1-Math.exp(-dt*s))}
 function progress(a,b,d){if(reduce.matches||a===b)return b;pending=true;return a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt/d)}
 if(previousDetail!==detail){
-if(!detail){reentry=1;pitch=focus=cover=spin=tilt=0}
+if(!detail){document.body.classList.remove("moving");position=target=index;reentry=1;pitch=focus=cover=spin=tilt=0}
 else reentry=0
 previousDetail=detail
 }
-reentry=progress(reentry,0,1.18)
+reentry=progress(reentry,0,1.19)
 
 position=follow(position,target,pressed?22:detail?13:6.1)
 
@@ -636,8 +816,8 @@ focus=progress(focus,detail?1:0,1.27)
 cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,.78)
 spin=follow(spin,yaw*rad,pressed?29:9);tilt=follow(tilt,pitch,17);shine=follow(shine,overX,6)
 let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,3.1),small=ratio<.92
-document.body.classList.toggle("returning",reentry>.17)
-if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*6)}
+document.body.classList.toggle("returning",reentry>.123)
+if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*8)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
 let energy=1-f
 smoke.opacity=.91-.36*energy;smoke.color.copy(charcoal.color).multiplyScalar(1-.66*o)
@@ -663,51 +843,17 @@ root.visible=split<.995&&t<7.9
 if(!root.visible)return
 // Adjacent case centres occupy disjoint depth intervals even at fractional scroll positions.
 let depth=Math.pow(1.52,k*(1-shelved)),z=camera.position.z*(1-depth),scale=depth
-let elapsed=(1-reentry)*1.18
-let entry=1-ease((elapsed-.297)/.755)
-let gather=1-ease((elapsed-.38)/.628)
-
 // Interpolate the projected case centres and rotations independently of depth.
 const pose=wavePose(k)
 let x=mix(pose[0]*size/.491,.168*k*Math.min(1,ratio/.85),shelved)
 let y=mix(pose[1],0,shelved)
 x+=ds*split*(ratio+.16);y-=ds*split*(ds<0?.48:.87)
-if(reentry>0){
-let left=Math.max(0,-k)
-
-
-let bend=Math.sin(PI*gather)
-let groupX=ratio*.437+.027*k+Math.max(0,.397-elapsed)*ratio*1.24
-x=mix(x,groupX,gather)+.038*bend+bend*(.042*left-.121)
-y=mix(y,-.349+.007*k,entry)-bend*.031*left*left-.026*bend-.065*bend*(1-gather)*left
-}
 let ang=mix(pose[4],0,shelved),rx=mix(pose[2],0,shelved),ry=mix(pose[3],PI/2+Math.tanh(k)*.082,shelved)
 let s=mix(pose[5]/.491,1.18+.158*Math.max(0,1-t),shelved)
 let width=mix(inspect,openSize,1-Math.pow(1-o,1.65))
 let sway=Math.sin(go*PI)
 let upright=chosen?ease((focus-.367)/.281):0
 let settleY=chosen?ease((focus-.352)/.353):0
-if(reentry>0){
-let swing=Math.sin(PI*gather)
-ang=mix(ang,1.91+.064*k,gather)+swing*.098*k-.27*swing
-rx=mix(rx,-.19,gather)
-ry=mix(ry,-.53,gather)-swing*Math.max(0,-k)*.093
-s*=1-.23*gather
-x+=.1*Math.sin(PI*gather)*Math.max(0,k)/3
-if(k<0&&!flat){
-const j=-k-1, mid=ease((elapsed-.338)/.388), blend=ease((elapsed-.647)/.265)
-const cx=mix(.378,.445-.132*(j+1),mid)+.037*j*(1-mid)+.025*Math.exp(-Math.pow((elapsed-.61)/.085,2))
-const cy=mix(-.347,-.097+.031*j,mid)+Math.sin(mid*PI)*(-.023)
-x=mix(ratio*cx+Math.max(0,.407-elapsed)*ratio*1.3,pose[0]*size/.491,blend)
-y=mix(cy,pose[1],blend)
-x-=.073*Math.exp(-Math.pow((elapsed-.518)/.054,2))+.024*Math.exp(-Math.pow((elapsed-.704)/.045,2))
-y-=Math.max(0,.391-elapsed)*.5+.035*Math.exp(-Math.pow((elapsed-.613)/.069,2))
-ang=mix(mix(.38+.3*(3-j),-.34+.22*(3-j),mid),pose[4],blend)
-ry=mix(-.94-.055*j,pose[3],blend)
-rx=mix(-.41+.085*j,pose[2],blend)
-s=mix(.79+.075*mid,pose[5]/.491,blend)
-}
-}
 let turnY=ry
 if(chosen&&focus>0){
 let a=Math.min(1.27,focus*1.27+(.049-.018*Math.exp(-Math.pow((focus-.57)/.099,2)))*Math.sin(PI*focus))
@@ -739,10 +885,13 @@ if(!flat&&!detail){
 for(let tick of rail.children){
 let k=Number(tick.dataset.n??tick.textContent)-position-(tick.disabled?0:1)
 tick.style.transition='none';tick.style.transform='translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'}}
+const returning=reentry>0&&!flat&&!detail
+if(returning)groups.forEach(g=>g.root.visible=false)
+returnWave(returning?(1-reentry)*1190+28:0,full,size)
 renderer.render(scene,camera)
 if(pending)wake();else old=0
 }
-function navigate(n){target=Math.max(0,Math.min(7,n));let j=Math.round(target);if(index!==j){show(j);target=Math.max(0,Math.min(7,n))}wake()}
+function navigate(n){reentry=0;target=Math.max(0,Math.min(7,n));let j=Math.round(target);if(index!==j){show(j);target=Math.max(0,Math.min(7,n))}wake()}
 function snapTo(){clearTimeout(settle);settle=setTimeout(()=>navigate(Math.round(target)),155)}
 stage.onpointerdown=e=>{clearTimeout(settle);if(e.button!==0)return;pressed={x:e.clientX,y:e.clientY,n:target,rot:yaw,p:pitch,id:pick(e)};swiped=false;stage.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{
