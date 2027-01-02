@@ -125,7 +125,7 @@ body.gpu.detail #deck{height:100dvh}body.gpu.detail #deck div{animation-delay:1.
 @media(max-width:700px){body.detail #viewer #story{padding-inline:5vw}.spec{grid-template-columns:1fr 28%;gap:20px;padding-top:18px}.spec strong{grid-column:1/-1}.tracks{display:block}.tracks aside{top:58px;background:var(--bg);z-index:2;padding:12px 0}.tracks span{display:inline;float:right;font:14px monospace;letter-spacing:0}#story .tracks section{font-size:26px;min-height:47vh}.record{max-width:90%}}
 @media(prefers-reduced-motion:reduce){#story section,#story canvas{transform:none!important;opacity:1!important}}
 body.gpu.returning footer div{animation:none}
-body.gpu.returning footer h1{animation:develop .34s .236s both}
+body.gpu.returning footer h1{animation:develop .27s .04s both}
 body.gpu.returning footer small{display:block;animation:credits .49s .333s both}
 @keyframes develop{0%{opacity:0;filter:blur(10px) contrast(5)}40%{opacity:1;filter:blur(4px) contrast(7)}100%{opacity:1;filter:none}}
 @keyframes credits{0%{clip-path:inset(0 100% 0 0);filter:blur(3px)}100%{clip-path:inset(0);filter:none}}
@@ -190,6 +190,19 @@ body.gpu.detail #deck[aria-hidden=true] button{pointer-events:none}
 body.gpu.shelf-rise footer h1{animation:develop .34s .236s both}
 body.gpu.shelf-rise footer small{display:block;animation:credits .49s .333s both}
 @media(min-width:761px){body.gpu.shelved #rail{left:92%;top:50.4%}body.gpu.shelved #rail .on:before{left:-18px;top:50%;transform:translateY(-50%)}}
+#overture{position:fixed;inset:0;background:black;color:#fff;display:grid;place-items:center;z-index:9999;perspective:700px;animation:exitIntro .42s 3.15s both;pointer-events:auto}
+#overture svg{position:absolute;width:clamp(118px,18vw,250px);overflow:visible;animation:turnCase 2.25s cubic-bezier(.36,.03,.24,1) both}
+#overture .caption{position:absolute;inset:50% 4% auto;display:flex;justify-content:space-between;align-items:center;transform:translateY(-50%);font:12px monospace;color:#aaa;animation:fadeCaption 2.25s both}
+#overture b{color:white;font:600 clamp(25px,4vw,58px) Arial;letter-spacing:-.06em}
+#overture .greeting{font:500 clamp(24px,5.6vw,92px)/1.09 Arial;letter-spacing:-.06em;text-align:center;animation:greet 1.38s 2.05s both}
+#overture em{font:italic 1.13em Georgia,serif}
+#overture button{position:absolute;right:4%;bottom:5%;font:12px monospace;color:#ccc;padding:12px}
+@keyframes turnCase{0%{opacity:0;transform:rotateY(-80deg) rotateX(-20deg) scale(.65)}18%{opacity:1}75%{opacity:1;transform:rotateY(375deg) rotateX(12deg)}100%{transform:rotateY(360deg) translateY(-35vh) scale(.14);opacity:0}}
+@keyframes fadeCaption{0%,100%{opacity:0}20%,79%{opacity:1}}
+@keyframes greet{0%,100%{opacity:0;filter:blur(12px);transform:translateY(5px)}30%,75%{opacity:1;filter:blur(0);transform:none}}
+@keyframes exitIntro{from{opacity:1}to{opacity:0;visibility:hidden}}
+@media(max-width:640px){#overture .caption{top:74%}}
+@media(prefers-reduced-motion:reduce){#overture{display:none}}
 
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:absolute;inset:0;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;touch-action:none}
 .gpu .case{display:none}
@@ -210,6 +223,13 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#webgl{position:a
 @media(max-height:680px) and (min-width:761px){#rail{bottom:29%}#tag{top:11%}footer p{display:none}footer div{margin-right:auto}h1{font-size:5vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<div id=overture>
+<svg viewBox="0 0 170 150" fill="none" stroke="white" stroke-width=".8" aria-hidden="true">
+<defs><g id=outline><rect x="2" y="2" width="164" height="144" rx="3"/><path d="M15 2V146M19 2V146"/><circle cx="91" cy="74" r="66"/><circle cx="91" cy="74" r="13"/><circle cx="91" cy="74" r="7"/></g></defs>
+<use href="#outline" x="3" y="3" opacity=".45"/><use href="#outline"/><g opacity=".62"><path d="M91 59V10" transform="rotate(0 91 74)"/><path d="M91 59V10" transform="rotate(6 91 74)"/><path d="M91 59V10" transform="rotate(12 91 74)"/><path d="M91 59V10" transform="rotate(18 91 74)"/><path d="M91 59V10" transform="rotate(24 91 74)"/><path d="M91 59V10" transform="rotate(30 91 74)"/><path d="M91 59V10" transform="rotate(36 91 74)"/><path d="M91 59V10" transform="rotate(42 91 74)"/><path d="M91 59V10" transform="rotate(48 91 74)"/><path d="M91 59V10" transform="rotate(54 91 74)"/><path d="M91 59V10" transform="rotate(60 91 74)"/><path d="M91 59V10" transform="rotate(66 91 74)"/><path d="M91 59V10" transform="rotate(72 91 74)"/><path d="M91 59V10" transform="rotate(78 91 74)"/><path d="M91 59V10" transform="rotate(84 91 74)"/><path d="M91 59V10" transform="rotate(90 91 74)"/><path d="M91 59V10" transform="rotate(96 91 74)"/><path d="M91 59V10" transform="rotate(102 91 74)"/><path d="M91 59V10" transform="rotate(108 91 74)"/><path d="M91 59V10" transform="rotate(114 91 74)"/><path d="M91 59V10" transform="rotate(120 91 74)"/><path d="M91 59V10" transform="rotate(126 91 74)"/><path d="M91 59V10" transform="rotate(132 91 74)"/><path d="M91 59V10" transform="rotate(138 91 74)"/><path d="M91 59V10" transform="rotate(144 91 74)"/><path d="M91 59V10" transform="rotate(150 91 74)"/><path d="M91 59V10" transform="rotate(156 91 74)"/><path d="M91 59V10" transform="rotate(162 91 74)"/><path d="M91 59V10" transform="rotate(168 91 74)"/><path d="M91 59V10" transform="rotate(174 91 74)"/><path d="M91 59V10" transform="rotate(180 91 74)"/><path d="M91 59V10" transform="rotate(186 91 74)"/><path d="M91 59V10" transform="rotate(192 91 74)"/><path d="M91 59V10" transform="rotate(198 91 74)"/><path d="M91 59V10" transform="rotate(204 91 74)"/><path d="M91 59V10" transform="rotate(210 91 74)"/><path d="M91 59V10" transform="rotate(216 91 74)"/><path d="M91 59V10" transform="rotate(222 91 74)"/><path d="M91 59V10" transform="rotate(228 91 74)"/><path d="M91 59V10" transform="rotate(234 91 74)"/><path d="M91 59V10" transform="rotate(240 91 74)"/><path d="M91 59V10" transform="rotate(246 91 74)"/><path d="M91 59V10" transform="rotate(252 91 74)"/><path d="M91 59V10" transform="rotate(258 91 74)"/><path d="M91 59V10" transform="rotate(264 91 74)"/><path d="M91 59V10" transform="rotate(270 91 74)"/><path d="M91 59V10" transform="rotate(276 91 74)"/><path d="M91 59V10" transform="rotate(282 91 74)"/><path d="M91 59V10" transform="rotate(288 91 74)"/><path d="M91 59V10" transform="rotate(294 91 74)"/><path d="M91 59V10" transform="rotate(300 91 74)"/><path d="M91 59V10" transform="rotate(306 91 74)"/><path d="M91 59V10" transform="rotate(312 91 74)"/><path d="M91 59V10" transform="rotate(318 91 74)"/><path d="M91 59V10" transform="rotate(324 91 74)"/><path d="M91 59V10" transform="rotate(330 91 74)"/><path d="M91 59V10" transform="rotate(336 91 74)"/><path d="M91 59V10" transform="rotate(342 91 74)"/><path d="M91 59V10" transform="rotate(348 91 74)"/><path d="M91 59V10" transform="rotate(354 91 74)"/></g></svg>
+<div class=caption><span>Project archive</span><b>08 <span style="font:12px monospace">CDs</span></b></div>
+<div class=greeting>Ryan <em>Bhathija</em><br>Software, <em>hardware &amp; robotics.</em></div>
+<button type=button onclick="this.parentNode.remove()">Skip intro ↗</button></div>
 <header><b>RYAN™</b><button id=list>Index</button><button id=about>About</button><a href="https://github.com/its-me-ryan">GITHUB ↗</a><button id=logo aria-label="First project">◎</button><nav><button id=wave>Wave</button><button id=shelf>Shelf</button></nav><button id=theme aria-label="Toggle theme">☼</button></header>
 <main></main><a id=tag href="#viewer">View repository ↗</a><section id=rail></section>
 <footer><div aria-live=polite><small></small><h1><a id=project></a></h1></div><p></p><button id=prev aria-label=Previous>←</button><button id=next aria-label=Next>→</button></footer>
@@ -309,7 +329,7 @@ let tick=rail.children[i];tick.className=t?'':'on';tick.style.transform=flat&&in
 })
 let [name,path,tools,desc,,,problem,build,tech,label]=data[index]
 project.textContent=name;project.href='#viewer';tag.textContent=label;tag.dataset.type='RB–0'+num(index)+' · '+tools.toUpperCase()
-q('small').textContent=num(index)+' / 08　 Ryan Bhathija　 RB–0'+num(index)+'　 '+tools
+q('footer small').textContent=num(index)+' / 08　 Ryan Bhathija　 RB–0'+num(index)+'　 '+tools
 q('p').textContent=desc;prev.disabled=index===0;next.disabled=index===7
 q('#deck strong').textContent=name
 if(detail && story.dataset.id!==String(index)){
@@ -366,7 +386,8 @@ if(detail){yaw=origin+dx*.65;cases[index].style.transition='none';cases[index].s
 else show(origin-Math.round(dx/(stage===rail?rail.children[0].offsetWidth:105)))}
 stage.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();dragged=false}},true)}
 onpointercancel=onpointerup=()=>{held=false;cases[index].style.transition=''}
-show(0)
+show(4)
+document.body.classList.remove("moving")
 function buildScene(T){
 const stage=q('main'),renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})
 const screen=renderer.domElement
@@ -595,7 +616,23 @@ return {root,hinge,disc,tray}
 })
 const ray=new T.Raycaster(),mouse=new T.Vector2()
 let ratio=1,H=1,W=1,frame=0,old=0,position=0,target=0,focus=0,cover=0,shelved=0,spin=0,pitch=0,tilt=0,overX=0,overY=0,shine=0,pressed=null,swiped=false,settle,reentry=0,previousDetail=false
-let returnStart=0
+let returnStart=0,opening=false,introWake
+position=target=index
+const splash=q('#overture')
+function skipIntro(){
+ if(!opening)return
+ opening=false;reentry=0;splash?.remove();wake()
+}
+function startIntro(){
+ if(!splash||!splash.isConnected||reduce.matches){splash?.remove();return}
+ const animation=splash.getAnimations()[0]
+ if(!animation||animation.playState==='finished'){splash.remove();return}
+ opening=true
+ returnStart=performance.now()+3160-(animation.currentTime||0)
+ reentry=1
+ splash.querySelector('button').addEventListener('click',skipIntro)
+ splash.addEventListener('animationend',e=>{if(e.target===splash)splash.remove()})
+}
 let reduce=matchMedia('(prefers-reduced-motion: reduce)')
 function resize(){
 W=stage.clientWidth;H=stage.clientHeight;ratio=W/H;camera.aspect=ratio;camera.updateProjectionMatrix()
@@ -666,7 +703,7 @@ if(ms===0){el.visible=false;continue}
 const [x,y,rx,ry,roll,width]=poseAt(k,ms)
 let dest=destinations[a],off=dest[0]*yFit
 let finish=settle
-let dx=mix((x-400)/600*xFit,off,finish)
+let dx=mix((x-400)/600*xFit+Math.max(0,ratio-1.333)*.48*(1-ease((ms-145)/550)),off,finish)
 let dy=mix((300-y)/600*yFit,dest[1],finish)
 let w=mix(width/600*yFit,dest[5]*yFit,settle)
 // Keep the apex nearest the viewer as each successive case rounds the bend.
@@ -694,8 +731,11 @@ if(!detail){document.body.classList.remove("moving");position=target=index;retur
 else reentry=0
 previousDetail=detail
 }
+if(opening&&(detail||flat||reduce.matches))skipIntro()
+const waiting=opening&&now<returnStart
 if(reentry){
-reentry=reduce.matches?0:clamp(1-(now-returnStart)/1222)
+reentry=reduce.matches?0:clamp(1-(now-returnStart)/(opening?1210:1030))
+if(!reentry)opening=false
 pending=true
 }
 
@@ -711,7 +751,7 @@ if(detail||!flat||cover<.48)focus=progress(focus,detail?1:0,flat?1.12:1.27)
 cover=progress(cover,detail&&cases[index].classList.contains('open')?1:0,flat&&!detail?.49:.78)
 spin=follow(spin,yaw*rad,pressed?29:9);tilt=follow(tilt,pitch,17);shine=follow(shine,overX,6)
 let f=ease((focus-.323)/.677),apart=focus*1.27,o=1-Math.pow(1-cover,3.1),small=ratio<.92
-if(document.body.classList.contains("returning")!==(reentry>.123))document.body.classList.toggle("returning",reentry>.123)
+if(document.body.classList.contains("returning")!==(reentry>.123&&!waiting))document.body.classList.toggle("returning",reentry>.123&&!waiting)
 if(rise){tag.style.opacity=ease((elapsed-.52)/.4);rail.style.opacity=ease(elapsed/.28)}
 else if(reentry>0){tag.style.opacity=rail.style.opacity=1-ease(reentry*8)}
 else{tag.style.removeProperty('opacity');rail.style.removeProperty('opacity')}
@@ -756,18 +796,18 @@ let ang=mix(pose[4],0,shelfBlend),rx=mix(pose[2],0,shelfBlend),ry=mix(pose[3],PI
 let s=mix(pose[5]/.491,1.086+.148*proximity+.051*lift,shelfBlend)
 if(rise){
  // Lower the outer cases along the same curve, delayed by distance from centre.
- const u=elapsed+.023
+ const u=elapsed*.96+.012
  const fall=Math.exp(-3.72*u)
  const tuck=Math.exp(-Math.pow((u-.34)/.323,2))
  const end=1-ease((u-1.12)/.45)
  const arc=(.753*fall+.025*Math.exp(-Math.pow((u-.31)/.22,2)))*end
- const delay=(.009*t+.022*t*t)*Math.exp(-Math.pow((u-.18)/.37,2))
- const shrink=(.337*tuck+.072*fall)*end
+ const delay=(.016*t+.016*t*t)*Math.exp(-Math.pow((u-.18)/.37,2))
+ const shrink=(.365*tuck+.114*fall+.052*Math.exp(-Math.pow((u-.725)/.24,2)))*end
  const height=s*size*.435
  y-=arc+delay-height*shrink*1.28-.026*(1-proximity)*Math.exp(-Math.pow((u-.57)/.275,2))-.009*ease((u-.35)/.3)*end
- x=x*(1-.113*tuck)+.014*fall
+ x=x*(1-.155*tuck)-.009*fall
  s*=1-shrink+.023*(1-proximity)*tuck
- ry-=(.07+.036*k)*fall-.064*Math.tanh(k)*tuck
+ ry-=(.21+.048*k)*fall-.065*Math.tanh(k)*tuck
 
 }
 let width=mix(inspect,openSize,1-Math.pow(1-o,1.65))
@@ -814,7 +854,11 @@ if(!detail&&reentry<.125){
 for(let tick of rail.children){
 let k=Number(tick.dataset.n??tick.textContent)-position-(tick.disabled?0:1)
 tick.style.transition='none';tick.style.transform=flat&&W>760?'translate(calc(-50% - '+(1.08*k*k)+'px),'+(k*56)+'px) rotate('+(k*2.8)+'deg)':'translate('+(-50+k*100)+'%,'+(-k*k*.45)+'px) rotate('+(-k*.92)+'deg)'}}
-returnWave(returning?Math.max(.001,(1-reentry)*1222-32):0,full,size)
+// The first sweep has a slower lead-in. Back reaches the fold earlier.
+const uWave=1-reentry
+const clock=opening?110+1080*(uWave+.29*uWave*(1-uWave)):
+  135+1055*(1-Math.pow(reentry,1.58))
+returnWave(returning&&!waiting?clock:0,full,size)
 const fadeTail=returning&&reentry>.10&&reentry<.91
 if(flat&&!detail&&W>760){
  screen.style.maskImage='linear-gradient(90deg,#0005,black 13%,black 87%,#0005)'
@@ -823,9 +867,9 @@ if(flat&&!detail&&W>760){
   screen.style.maskImage=fade?'linear-gradient(black 85%,rgba(0,0,0,'+(1-fade*.93)+') 100%)':''
 }
 renderer.render(scene,camera)
-if(pending)wake();else old=0
+if(waiting&&returnStart-now>80){old=0;clearTimeout(introWake);introWake=setTimeout(wake,returnStart-now-45)}else if(pending)wake();else old=0
 }
-function navigate(n){hoverId=null;reentry=0;target=Math.max(0,Math.min(7,n));let j=Math.round(target);if(index!==j){show(j);target=Math.max(0,Math.min(7,n))}wake()}
+function navigate(n){skipIntro();hoverId=null;reentry=0;target=Math.max(0,Math.min(7,n));let j=Math.round(target);if(index!==j){show(j);target=Math.max(0,Math.min(7,n))}wake()}
 function snapTo(){clearTimeout(settle);settle=setTimeout(()=>navigate(Math.round(target)),155)}
 stage.onpointerdown=e=>{clearTimeout(settle);if(e.button!==0)return;pressed={x:e.clientX,y:e.clientY,n:target,rot:yaw,p:pitch,id:pick(e)};swiped=false;stage.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{
@@ -849,10 +893,20 @@ navigate(target+impulse);snapTo()}
 window.addEventListener('scroll',wake,{passive:true});window.addEventListener('resize',resize)
 document.addEventListener('click',wake);window.addEventListener('keydown',wake)
 const originalShow=show
-show=n=>{clearTimeout(settle);hoverId=null;shelfStart=-Infinity;if(flat)reentry=0;originalShow(n);target=index;document.body.classList.toggle("shelved",flat);if(!detail){pitch=0;yaw=0};wake()}
+show=n=>{skipIntro();clearTimeout(settle);hoverId=null;shelfStart=-Infinity;if(flat)reentry=0;originalShow(n);target=index;document.body.classList.toggle("shelved",flat);if(!detail){pitch=0;yaw=0};wake()}
 screen.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.remove('gpu')})
 screen.addEventListener('webglcontextrestored',()=>{document.body.classList.add('gpu');wake()})
 stage.append(screen);document.body.classList.add('gpu');resize()
+startIntro()
+if(opening){
+ // Upload textures and compile lighting while the title still covers the canvas.
+ if(returnStart-performance.now()>240){
+   camera.position.z=10
+   groups.forEach(({root},i)=>root.position.x=(i-index)*.65)
+   renderer.render(scene,camera)
+ }
+ window.addEventListener('keydown',skipIntro,{once:true})
+}
 }
 if(window.THREE)try{buildScene(THREE)}catch(error){console.error(error)}
 
